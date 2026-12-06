@@ -736,6 +736,7 @@ body.wl-open header.top,body.wl-open .sticky,body.wl-open .wrap{visibility:hidde
 html.lite *,html.lite *::before,html.lite *::after{animation:none!important;transition:none!important}html.lite canvas{display:none!important}html.lite [class*="float"],html.lite .cloud,html.lite .fog{display:none!important}
 
 
+
 /* ===== Investing 101 (inline sub-page) ===== */
 #t-101{--o-red:#8b0203;--o-ink:#29251E;--o-gold:#b8962e;--o-green:#2f7d4a;--o-paper:#fffdf8;--o-cream:#f8f6f0;--o-line:#d8cdb5;--o-muted:#6b6253;display:grid;gap:56px;color:var(--o-ink)}
 #t-101 .o-pills{position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--o-cream);border:1px solid var(--o-line);border-radius:14px;padding:8px}#t-101 .o-pills a{font:800 .78rem var(--f-title);color:var(--o-red);text-decoration:none;padding:7px 11px;border-radius:999px;border:1px solid transparent}#t-101 .o-pills a:hover,#t-101 .o-pills a.on{background:var(--o-paper);border-color:var(--o-line)}#t-101 .o-gap{flex:1}
@@ -1222,6 +1223,27 @@ body.persona-vl img[alt="ck logo"]{visibility:hidden}
 <ul class="o-wl" style="margin:6px 0 0;padding-left:18px"><li>Sell, and swear off the market for good?</li><li>Stop your monthly investing until things &ldquo;feel safer&rdquo;?</li><li>Keep investing every month, buying at lower prices?</li><li>Rebalance: move some money from what held up into what fell?</li></ul>
 <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">What happened next</summary><p style="margin-top:8px">Whoever sold in 2009 locked in the loss right at the bottom: the S&amp;P hit its low on 9 Mar 2009, then ran about 80% to the next peak in Apr 2010 (Elvan Tong's falls analysis). Someone who kept a monthly plan going through 2000 to 2009 bought for years at low prices, so many of their units were bought cheap, ready for the recovery. A spread portfolio did better too: stocks were not the only thing on offer. The lesson is not &ldquo;stocks always win in 10 years&rdquo;. It is: <b>a plan, a spread, and the habit of buying when it hurts</b>.</p></details>
 <p class="o-note">Source: S&amp;P 500 total return, 2000 to 2009, as reported by NBC News (&ldquo;A Lost Decade: $1 Invested in 2000 Now Worth 90 Cents&rdquo;) and Medical Economics. Past performance is not a guide to future returns.</p></div>
+<h3 class="o-h3">Why avoiding the big fall matters more than chasing the top.</h3>
+<div class="o-card"><p>Losses and gains are not symmetrical. Drag the slider: the deeper the fall, the bigger the climb just to get back to where you were.</p>
+<label style="display:block;font-weight:700;margin:10px 0 4px">If my money falls <span id="o-lr-v">20</span>%</label><input id="o-lr-s" type="range" min="5" max="60" step="5" value="20" style="width:100%">
+<div class="o-bars" style="margin-top:10px"><div class="o-bar"><span>The fall</span><div><i id="o-lr-a" style="width:20%"></i><em id="o-lr-at">&minus;20%</em></div></div><div class="o-bar"><span>Gain needed to recover</span><div><i class="g" id="o-lr-b" style="width:25%"></i><em id="o-lr-bt">+25.0%</em></div></div></div>
+<p class="o-note" id="o-lr-n"></p>
+<p class="o-note">Pure arithmetic: to recover a fall of F, you need F &divide; (1 &minus; F). A fall of 20% needs +25%, 30% needs +42.9%, 50% needs +100%.</p></div>
+<h3 class="o-h3">Fees: front-loaded vs forever.</h3>
+<div class="o-card"><p>A plan that charges more early and nothing later, against a fund that charges a little every year, forever. Which costs more depends on how long you stay.</p>
+<div class="o-cc"><label>S$ a month<input id="o-fe-m" type="number" value="750" min="100" step="50"></label><label>Years<input id="o-fe-y" type="number" value="25" min="5" max="40"></label><label>Growth a year<select id="o-fe-r"><option value="4">4%</option><option value="6">6%</option><option value="8" selected>8%</option></select></label></div>
+<div class="o-bars" style="margin-top:10px"><div class="o-bar"><span>3.9% a year for 10 years, then 0%</span><div><i id="o-fe-a"></i><em id="o-fe-at"></em></div></div><div class="o-bar"><span>1% a year, every year</span><div><i class="y" id="o-fe-b"></i><em id="o-fe-bt"></em></div></div></div>
+<p class="o-note" id="o-fe-n"></p>
+<p class="o-note">An illustration, not a projection of any plan. Total fees in S$, each charged monthly on the money invested. The 3.9% is Pro Achiever 3.0's platform charge, which drops to 0% once the 11th annual premium is paid (contract). Fund management charges apply on top in both cases and are left out here, as are welcome and special bonuses. Fees are not guaranteed. Use the official benefit illustration for a client's real figures.</p></div>
+<script>(function(){
+const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG');
+function lr(){const F=+$('o-lr-s').value/100,G=F/(1-F);$('o-lr-v').textContent=F*100;$('o-lr-a').style.width=(F*100)+'%';$('o-lr-at').textContent='\u2212'+(F*100)+'%';$('o-lr-b').style.width=Math.min(100,G*100/1.5)+'%';$('o-lr-bt').textContent='+'+(G*100).toFixed(1)+'%';
+$('o-lr-n').textContent='A '+(F*100)+'% fall takes a '+(G*100).toFixed(1)+'% gain to get back to even. Cutting the fall from 30% to 20% cuts the climb from 42.9% to 25%.';}
+function fe(){const m=Math.max(0,+$('o-fe-m').value||0),y=Math.min(40,Math.max(1,+$('o-fe-y').value||1)),r=Math.pow(1+$('o-fe-r').value/100,1/12)-1;
+let A=0,B=0,fa=0,fb=0;for(let k=0;k<y*12;k++){A=(A+m)*(1+r);B=(B+m)*(1+r);if(k<120){const c=A*0.039/12;A-=c;fa+=c}const d=B*0.01/12;B-=d;fb+=d}
+const mx=Math.max(fa,fb)||1;$('o-fe-a').style.width=(fa/mx*100)+'%';$('o-fe-b').style.width=(fb/mx*100)+'%';$('o-fe-at').textContent=f(fa);$('o-fe-bt').textContent=f(fb);
+$('o-fe-n').textContent=fa<fb?'Over '+y+' years, the front-loaded plan costs less in fees: '+f(fb-fa)+' less.':'Over '+y+' years, the 1% fund costs less in fees: '+f(fa-fb)+' less. Front-loaded fees pay off only if you stay long enough.';}
+['o-lr-s'].forEach(i=>$(i).addEventListener('input',lr));['o-fe-m','o-fe-y','o-fe-r'].forEach(i=>$(i).addEventListener('input',fe));lr();fe();})();</script>
 <h3 class="o-h3">Today</h3>
 <div class="o-tiles"><div class="o-tile"><b>7,201</b><small>S&amp;P 500, 24 Nov 2026</small></div><div class="o-tile"><b>7,819</b><small>record high, 6 Oct 2026</small></div><div class="o-tile red"><b>−7.9%</b><small>below the record. Worst point was −11.6%.</small></div><div class="o-tile green"><b>8 of 10</b><small>past 10% falls were higher a year later</small></div></div>
 </div>
@@ -3944,11 +3966,6 @@ function dvBiLoad(){const f=$("#dv-bi-frame");if(f&&!f.srcdoc){try{f.srcdoc=new 
 renderAll();setMode(MODE);
 
 </script>
-<script>
-(function(){const b=document.getElementById("lite-btn");if(!b)return;function set(on){document.documentElement.classList.toggle("lite",on);b.setAttribute("aria-pressed",String(on));b.textContent=on?"⚡ Lite on":"⚡ Lite";try{localStorage.setItem("ck-lite",on?"1":"0")}catch(e){}}
-let on=false;try{const sv=localStorage.getItem("ck-lite");on=sv===null?((navigator.deviceMemory&&navigator.deviceMemory<=8)||matchMedia("(prefers-reduced-motion: reduce)").matches):sv==="1"}catch(e){}
-set(on);b.addEventListener("click",()=>set(!document.documentElement.classList.contains("lite")));})();
-</script>
 
 // ===== Investing 101 =====
 (function(){
@@ -4048,27 +4065,6 @@ function draw(){ddChart();recChart();seasonChart()}
 
 
 window.oneAdvDraw=function(){heat();draw()};})();
-
-<script>
-(function(){
-const el=id=>document.getElementById(id);let tlRows=[],tlCur=0,tlTimer=null;
-function tlBuild(){const prem=P(),iip=I(),g=(+el("g-g").value/100)||0.08;const cont=el("tl-cont")&&el("tl-cont").checked;const yrs=Math.max(cont?25:20,iip+5);const r=prem>=2400?project(prem,iip,cont?yrs:iip,yrs,g):null;tlRows=r||[];const box=el("tl");if(!box)return;const sl=el("tl-yr");sl.max=tlRows.length;
- if(!tlRows.length){box.innerHTML='<div class="note">Enter at least S$2,400 a year in the bar above.</div>';el("tl-sum").innerHTML='';return}
- const mx=Math.max(...tlRows.map(x=>x.rp+x.wb+x.sb))||1;const feeMx=Math.max(...tlRows.map(x=>x.fee))||1;
- box.innerHTML=tlRows.map(x=>`<div class="yr" data-y="${x.y}">${x.y===1?'<span class="tl-flag">Start</span>':x.y===4?'<span class="tl-flag">Bonus done</span>':x.y===11?'<span class="tl-flag">0% fee</span>':(x.y===iip+1&&!cont)?'<span class="tl-flag">Paid up</span>':(x.y===21&&cont)?'<span class="tl-flag">8% bonus</span>':''}<div class="val">${K(x.v)}</div><div class="stk"><i class="rp" style="height:${x.rp/mx*180}px"></i><i class="wb" style="height:${x.wb/mx*180}px"></i><i class="sb" style="height:${x.sb/mx*180}px"></i></div><div class="fee"><i style="height:${x.fee?2+x.fee/feeMx*8:0}px"></i></div><div class="y">Y${x.y}</div></div>`).join('');
- tlShow(Math.min(tlCur||tlRows.length,tlRows.length))}
-function tlShow(n){tlCur=n;const sl=el("tl-yr");if(sl)sl.value=n;document.querySelectorAll("#tl .yr").forEach(d=>{const y=+d.dataset.y;d.classList.toggle("on",y<=n);d.classList.toggle("cur",y===n)});
- const x=tlRows[n-1];el("tl-lbl").textContent=n?`Year ${n}`:'';if(!x){el("tl-sum").innerHTML='';return}
- const paid=tlRows.slice(0,n).reduce((a,q)=>a+q.rp,0),wb=tlRows.slice(0,n).reduce((a,q)=>a+q.wb,0),sb=tlRows.slice(0,n).reduce((a,q)=>a+q.sb,0),fee=tlRows.slice(0,n).reduce((a,q)=>a+q.fee,0);
- el("tl-sum").innerHTML=`<div><b>${money(paid)}</b><small>you have put in by year ${n}</small></div><div><b style="color:var(--gold)">${money(wb+sb)}</b><small>bonus units added so far</small></div><div><b style="color:#9a9a9a">${money(fee)}</b><small>platform fees so far${x.fee?'':' (none this year)'}</small></div><div><b style="color:var(--accent)">${money(x.v)}</b><small>projected fund value, end of year ${n}</small></div>`}
-function tlPlay(){if(tlTimer){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Play';return}let n=tlCur>=tlRows.length?0:tlCur;el("tl-play").textContent='⏸ Pause';tlTimer=setInterval(()=>{n++;tlShow(n);if(n>=tlRows.length){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Replay'}},550)}
-el("tl-play").addEventListener("click",tlPlay);el("tl-yr").addEventListener("input",e=>{if(tlTimer){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Play'}tlShow(+e.target.value)});
-["g-prem","g-iip","g-g","tl-cont"].forEach(id=>{const e=el(id);if(e){e.addEventListener("input",()=>{tlCur=0;tlBuild()});e.addEventListener("change",()=>{tlCur=0;tlBuild()})}});
-document.querySelectorAll('nav.tabs button[data-t="how"]').forEach(b=>b.addEventListener("click",()=>setTimeout(tlBuild,50)));
-window.tlBuild=tlBuild;setTimeout(tlBuild,0);
-const b=el("ipp-tog"),x=el("ipp-block");if(b&&x)b.addEventListener("click",()=>{x.hidden=!x.hidden;b.style.opacity=x.hidden?".6":"1"});
-})();
-</script>
 
 <script>
 (function(){
