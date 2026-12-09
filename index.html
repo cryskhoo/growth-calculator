@@ -2142,7 +2142,7 @@ render();
    </div>
    <p style="margin-top:10px;font-size:1.05rem">To spend that every month from age <b id="cp-f2">55</b> to 90, you need about <b id="cp-goal" style="color:var(--accent)">-</b> by age <b id="cp-f3">55</b>.</p>
    <div class="cw-step" style="margin-top:16px">Step 2 · Start now, or wait?</div>
-   <div class="cw-seg" id="cp-d" style="margin-bottom:10px"><b style="margin-right:6px">If you wait</b><button type="button" data-d="1" class="on">1 year</button> <button type="button" data-d="2">2 years</button> <button type="button" data-d="3">3 years</button></div>
+   <div class="cw-seg" id="cp-d" style="margin-bottom:10px"><b style="margin-right:6px">If you wait</b><button type="button" data-d="3">3 months</button> <button type="button" data-d="6">6 months</button> <button type="button" data-d="12" class="on">1 year</button> <button type="button" data-d="24">2 years</button> <button type="button" data-d="36">3 years</button> <span style="white-space:nowrap">or <input id="cp-dm" type="number" min="1" max="120" placeholder="e.g. 5" style="width:70px;display:inline-block"> months</span></div>
    <div class="cw-flow">
     <div class="cw-box now"><div style="font-weight:800">Start now</div><div class="v" id="cp-now">-</div><div>a month, for <span id="cp-ny">-</span> years</div></div>
     <div class="cw-vs">vs</div>
@@ -2154,21 +2154,21 @@ render();
     <div style="font-size:1.15rem;font-weight:800" id="cp-trips">-</div></div>
    <p id="cp-say" style="margin-top:12px;font-style:italic"></p>
    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Compare: bank, endowment, investing</summary><div class="tbl" style="margin-top:8px"><table id="cp-tbl"></table></div></details>
-   <p class="note" style="margin-top:8px">Assumes your investments grow 8% a year until your goal age, then the pot earns 4% a year while paying out until 90, with prices rising 2.5% a year. Same method as my goal-setting spreadsheet. Projections, not guaranteed. Trip cost is your own estimate.</p>
+   <p class="note" style="margin-top:8px">Assumes your investments grow 8% a year until your goal age, then the pot earns 4% a year while paying out until 90, with prices rising 2.5% a year. Same method as my goal-setting spreadsheet; waits in months are estimated by spreading the same formula over part-years. Projections, not guaranteed. Trip cost is your own estimate.</p>
   </div>
-<script>(function(){const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG');let D=1;
+<script>(function(){const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG');let D=12;const dl=d=>d%12?d+' month'+(d>1?'s':''):(d/12)+' year'+(d>12?'s':'');
 function pot(){const C=+$('cp-age').value,G=+$('cp-fire').value,E=+$('cp-spend').value;const A=E*Math.pow(1.025,G-C)*12,rr=1.04/1.025-1,n=90-G;return A*(1-Math.pow(1+rr,-n))/rr*(1+rr)}
 function mo(F,r,n){if(n<=0)return NaN;return (r===0?F/n:F*r/((Math.pow(1+r,n)-1)*(1+r)))/12}
-function run(){const C=+$('cp-age').value,G=+$('cp-fire').value,T=+$('cp-trip').value||1,F=pot(),N=G-C;if(!(N>D+1)){$('cp-say').textContent='Pick a goal age further away.';return}
+function run(){const C=+$('cp-age').value,G=+$('cp-fire').value,T=+$('cp-trip').value||1,F=pot(),N=G-C;const Y=D/12;if(!(N>Y+1)){$('cp-say').textContent='Pick a goal age further away.';return}
 ['cp-f2','cp-f3'].forEach(i=>$(i).textContent=G);$('cp-goal').textContent=f(F);
-const m0=mo(F,.08,N),m1=mo(F,.08,N-D),tot=m1*12*(N-D)-m0*12*N;
-$('cp-now').textContent=f(m0);$('cp-ny').textContent=N;$('cp-late').textContent=f(m1);$('cp-ly').textContent=N-D;$('cp-lt').textContent='Start '+D+' year'+(D>1?'s':'')+' later';
+const m0=mo(F,.08,N),m1=mo(F,.08,N-Y),tot=m1*12*(N-Y)-m0*12*N;
+$('cp-now').textContent=f(m0);$('cp-ny').textContent=N;$('cp-late').textContent=f(m1);$('cp-ly').textContent=+(N-Y).toFixed(1);$('cp-lt').textContent='Start '+dl(D)+' later';
 $('cp-more').textContent=f(m1-m0);$('cp-tot').textContent=f(tot)+' more';$('cp-trips').textContent='= about '+Math.floor(tot/T)+' Japan or Korea trips ✈️';
-$('cp-say').textContent='Say it like this: "If you start now, it\'s '+f(m0)+' a month. Wait '+D+' year'+(D>1?'s':'')+' and it\'s '+f(m1)+' a month. Same goal, but you end up putting in '+f(tot)+' more of your own money. That\'s '+Math.floor(tot/T)+' trips you could have taken instead."';
+$('cp-say').textContent='Say it like this: "If you start now, it\'s '+f(m0)+' a month. Wait '+dl(D)+' and it\'s '+f(m1)+' a month. Same goal, but you end up putting in '+f(tot)+' more of your own money. That\'s '+Math.floor(tot/T)+' trips you could have taken instead."';
 const rs=[['Bank',0],['Endowment',.035],['Investing',.08]];let h='<tr><th>Start</th>'+rs.map(r=>'<th class="n">'+r[0]+' ('+(+(r[1]*100).toFixed(1))+'%)</th>').join('')+'</tr>';
 for(const d of [0,1,2,3])h+='<tr><td>'+(d?d+' yr later':'Now')+'</td>'+rs.map(r=>'<td class="n">'+f(mo(F,r[1],N-d))+'/mo</td>').join('')+'</tr>';$('cp-tbl').innerHTML=h}
-document.querySelectorAll('#cp-d button').forEach(b=>b.addEventListener('click',()=>{D=+b.dataset.d;document.querySelectorAll('#cp-d button').forEach(q=>q.classList.toggle('on',q===b));run()}));
-['cp-age','cp-fire','cp-spend','cp-trip'].forEach(i=>$(i).addEventListener('input',run));run()})();</script>
+document.querySelectorAll('#cp-d button').forEach(b=>b.addEventListener('click',()=>{D=+b.dataset.d;$('cp-dm').value='';document.querySelectorAll('#cp-d button').forEach(q=>q.classList.toggle('on',q===b));run()}));
+$('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);if(v>0){D=v;document.querySelectorAll('#cp-d button').forEach(q=>q.classList.toggle('on',+q.dataset.d===v));run()}});['cp-age','cp-fire','cp-spend','cp-trip'].forEach(i=>$(i).addEventListener('input',run));run()})();</script>
 
   <div class="row" style="max-width:300px;margin-bottom:14px"><div><label for="w-h">Goal date: years from now</label><select id="w-h"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select></div></div>
   <div class="grid g3">
