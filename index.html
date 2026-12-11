@@ -2684,7 +2684,7 @@ html.lite #t-d-bi .bx-coin{display:none}
 
   <div class="bx-stage">
   <div class="bx-bar">
-    <span><b>Plan</b><span class="bx-seg" id="bx-pl"><button data-v="2" class="on">2-pay</button><button data-v="5">5-pay</button></span></span><span style="display:inline-flex;align-items:center;gap:8px"><b>Size</b><input type="range" id="bx-size" min="48000" max="300000" step="1000" value="50000" list="bx-sz-l" style="width:240px;accent-color:#8b0203"><datalist id="bx-sz-l"><option value="50000"><option value="84000"><option value="100000"><option value="138000"><option value="150000"><option value="200000"><option value="250000"><option value="300000"></datalist><span id="bx-size-l" style="font-weight:800;min-width:130px">S$50,000 a year</span></span>
+    <span><b>Plan</b><span class="bx-seg" id="bx-pl"><button data-v="2" class="on">2-pay</button><button data-v="5">5-pay</button></span></span><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%"><b>Size</b><input type="range" id="bx-size" min="48000" max="300000" step="1000" value="50000" list="bx-sz-l" style="width:240px;max-width:60vw;accent-color:#8b0203"><datalist id="bx-sz-l"><option value="50000"><option value="84000"><option value="100000"><option value="138000"><option value="150000"><option value="200000"><option value="250000"><option value="300000"></datalist><span id="bx-size-l" style="font-weight:800;min-width:130px">S$50,000 a year</span></span>
     <span><b>Basis</b><span class="bx-seg" id="bx-rate"><button data-v="u" class="on">My usual</button><button data-v="4">AIA BI 4%</button><button data-v="8">AIA BI 8%</button></span></span><span id="bx-usual"><b>Growth</b><span class="bx-seg" id="bx-g"><button data-v="0">0%</button><button data-v="1" class="on">1%</button></span> <b style="margin-left:8px">Dividend</b><span class="bx-seg" id="bx-d"><button data-v="5">5%</button><button data-v="6" class="on">6%</button><button data-v="7">7%</button></span></span>
     <span><b>Years</b><span class="bx-seg" id="bx-yrs"><button data-v="10" class="on">10</button><button data-v="20">20</button><button data-v="30">30</button></span></span>
     <button class="btn" id="bx-play" type="button" style="padding:6px 14px;font-size:.85rem">▶ Play again</button>
@@ -2840,7 +2840,8 @@ g+='<circle cx="'+x(n-1)+'" cy="'+y(DD[n-1])+'" r="5" fill="#8b0203"/><text x="'
 #t-d-draw .cmp3 b{display:block;font-size:1.3rem;color:#7a5a1e}
 #wd-svg{width:100%;height:auto;display:block;margin-top:6px}
 #t-d-draw .note{color:#5a5245}
-@media(max-width:720px){#t-d-draw .res{grid-template-columns:1fr 1fr}#t-d-draw .cmp3{grid-template-columns:1fr}}
+#t-d-draw .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:#5a5245;margin-top:6px}#t-d-draw .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:720px){#t-d-draw .sl{flex-wrap:wrap;min-width:100%}#t-d-draw .sl label{width:100%}#t-d-draw .sl input{width:100%}#t-d-draw .res{grid-template-columns:1fr 1fr}#t-d-draw .cmp3{grid-template-columns:1fr}}
 </style>
 <div class="eyebrow">Drawing your money</div>
 <h2>Wealth Growth &amp; Income Venture: how you take it out</h2>
@@ -2855,6 +2856,7 @@ g+='<circle cx="'+x(n-1)+'" cy="'+y(DD[n-1])+'" r="5" fill="#8b0203"/><text x="'
   <span>Dividend <span class="seg" id="wd-d"><button data-v="5">5%</button><button data-v="6">6%</button><button data-v="7" class="on">7%</button></span></span>
   <span>Capital growth <span class="seg" id="wd-g"><button data-v="0" class="on">0%</button><button data-v="1">1%</button></span></span>
  </div>
+ <div class="lg"><span><i style="background:#2f8f8a;opacity:.6"></i>Paid in</span><span><i style="background:#d8c09a"></i>Value if left to grow</span><span><i style="background:#b8872f"></i>Your lump sum</span><span><i style="background:#3c8f6e;height:3px"></i>Value while drawing</span><span><i style="background:#3c8f6e"></i>Dividends drawn (under the line)</span></div>
  <svg id="wd-svg" viewBox="0 0 960 300" role="img" aria-label="Timeline of payments, dividends drawn and value"></svg>
  <div class="opt">
   <h3>Option 1: draw the dividend every year</h3>
@@ -2918,7 +2920,7 @@ function draw(){P=+$('wd-p').value;AGE=+$('wd-age').value;const Y=PL==='5'?5:2;
  o+=`<line x1="${X0}" y1="${yB}" x2="${X1}" y2="${yB}" stroke="#1d1d1d" stroke-width="2"/>`;
  const lab=(t,txt,c)=>{const x=X0+(t-.5)*xw;return `<circle cx="${x}" cy="${yB}" r="17" fill="${c}"/><text x="${x}" y="${yB+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${txt}</text>`};
  o+=lab(1,AGE,'#8a7d68')+(Y>2?lab(Y,AGE+Y,'#2f8f8a'):'')+(S>2&&Math.abs(S-Y)>1&&Math.abs(S-L)>1?lab(S,AGE+S,'#3c8f6e'):'')+lab(Math.min(E,N),AGE+E,'#3c8f6e')+lab(L,AGE+L,'#b8872f');
- o+=`<text x="${X0}" y="18" font-size="13" fill="#5a5245">▇ paid in  ▇ value if left to grow (gold = your lump sum)  — value while drawing  ▇ dividends drawn (below the line)</text>`;
+ 
  o+=`<text x="${X0+(L-.5)*xw}" y="${yB-hh(r0[L-1].cv)-8}" text-anchor="middle" font-size="14" font-weight="800" fill="#7a5a1e">${fk(r0[L-1].cv)}</text>`;
  g.innerHTML=o}
 draw();
