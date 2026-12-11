@@ -2553,7 +2553,7 @@ $('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);i
 .ang{position:relative;background:linear-gradient(160deg,#d6141e,#a50d14);border-radius:18px;padding:100px 18px 20px;color:#ffe9a8;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
 .ang::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;background:#8e0b10;clip-path:polygon(0 0,100% 0,100% 40%,50% 100%,0 40%);}
 .ang::after{content:"福";position:absolute;left:50%;top:58px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:radial-gradient(#ffe27a,#e0a92a);color:#a50d14;font:900 28px/56px serif;text-align:center;box-shadow:0 0 0 3px #a50d14,0 0 0 5px #f4c430}
-.ang h4{position:relative;margin:26px 0 8px;text-align:center;color:#ffe9a8;font:800 .95rem/1.25 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}.ang h4 span{display:block;font-size:.68rem;letter-spacing:.08em;color:#ffd66b;margin-top:2px}
+.ang h4{position:relative;margin:26px 0 8px;text-align:center;color:#ffe9a8;font:800 .95rem/1.25 var(--f-num);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}.ang h4 span{display:block;font-size:.68rem;letter-spacing:.08em;color:#ffd66b;margin-top:2px}
 .ang table{position:relative;width:100%;border-collapse:collapse;font-size:.8rem}
 .ang th{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#ffd66b;text-align:left;padding:3px 4px;border-bottom:1px solid rgba(255,214,107,.5)}
 .ang td{padding:3px 4px;color:#fff3d6;border-bottom:1px solid rgba(255,214,107,.18)}
@@ -2570,23 +2570,23 @@ $('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);i
 #t-d-bi .bx-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 6px;font-size:.85rem}
 #t-d-bi .bx-bar b{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-right:4px}
 #t-d-bi .bx-seg{display:inline-flex;background:rgba(127,127,127,.15);border-radius:99px;padding:2px}
-#t-d-bi .bx-seg button{border:0;background:none;padding:4px 11px;border-radius:99px;font:600 .82rem/1.2 inherit;color:inherit;cursor:pointer}
+#t-d-bi .bx-seg button{border:0;background:none;padding:4px 11px;border-radius:99px;font-weight:600;font-size:.82rem;color:inherit;cursor:pointer}
 #t-d-bi .bx-seg button.on{background:#8b0203;color:#fff}
 #t-d-bi .bx-flow{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:10px;margin-top:12px;position:relative}
 #t-d-bi .bx-pk{background:var(--card,#fff);border:2px solid #d8cbb6;border-radius:18px;padding:16px;text-align:center;color:#29251e;position:relative;z-index:2}
 #t-d-bi .bx-pk.r{border-color:#b8962e;box-shadow:0 0 0 4px rgba(184,150,46,.15)}
 #t-d-bi .bx-pk small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#8b0203}
-#t-d-bi .bx-pk .v{font:800 1.7rem/1.1 Montserrat,sans-serif;margin:6px 0 2px;color:#29251e}
+#t-d-bi .bx-pk .v{font:800 1.7rem/1.1 var(--f-num);margin:6px 0 2px;color:#29251e}
 #t-d-bi .bx-pk p{font-size:.82rem;margin:0;color:#4f4639}
 #t-d-bi .bx-jar{height:120px;border-radius:12px 12px 22px 22px;border:3px solid #b8962e;border-top-width:6px;position:relative;overflow:hidden;margin:10px auto 6px;width:110px;background:#fbf7ee}
 #t-d-bi .bx-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#f4c430,#d4a94a);transition:height .6s ease}
 #t-d-bi .bx-fill::after{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 10px 6px,#f4c430 6px,transparent 7px) 0 0/20px 12px}
 #t-d-bi .bx-mid{text-align:center;position:relative;height:150px}
-#t-d-bi .bx-mid .yr{font:800 2.4rem/1 Montserrat,sans-serif;color:#8b0203}
+#t-d-bi .bx-mid .yr{font:800 2.4rem/1 var(--f-num);color:#8b0203}
 #t-d-bi .bx-mid .yl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.7}
 #t-d-bi .bx-mid .st{font-size:.88rem;margin-top:8px;min-height:2.6em}
 #t-d-bi .bx-pipe{position:absolute;left:-8%;right:-8%;top:50%;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#d4a94a 0 10px,transparent 10px 18px);opacity:.5;z-index:0}
-#t-d-bi .bx-coin{position:absolute;top:calc(50% - 11px);left:-6%;width:22px;height:22px;border-radius:50%;background:#f4c430;color:#6b4e00;font:800 11px/22px Montserrat,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3;animation:bxfly 1.1s cubic-bezier(.4,.1,.6,1) forwards}
+#t-d-bi .bx-coin{position:absolute;top:calc(50% - 11px);left:-6%;width:22px;height:22px;border-radius:50%;background:#f4c430;color:#6b4e00;font:800 11px/22px var(--f-num);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3;animation:bxfly 1.1s cubic-bezier(.4,.1,.6,1) forwards}
 #t-d-bi .bx-coin.g{background:#7bd389;color:#0d3b18}
 @keyframes bxfly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}50%{transform:translate(calc(var(--w)*.5),-38px) scale(1)}100%{transform:translate(var(--w),0) scale(.7);opacity:0}}
 #t-d-bi .bx-bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:18px;border-bottom:2px solid #d8cbb6;position:relative}
@@ -2597,13 +2597,13 @@ $('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);i
 #t-d-bi .bx-ax{display:flex;justify-content:space-between;font-size:.72rem;opacity:.7;margin-top:4px}
 #t-d-bi .bx-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 #t-d-bi .bx-cmp .card h3{margin:0 0 6px}
-#t-d-bi .bx-cmp .big{font:800 1.8rem/1.1 Montserrat,sans-serif;color:#8b0203}
+#t-d-bi .bx-cmp .big{font:800 1.8rem/1.1 var(--f-num);color:#8b0203}
 #t-d-bi .bx-cmp table{width:100%;table-layout:fixed;font-size:.9rem;border-collapse:collapse;margin-top:8px}
 #t-d-bi .bx-cmp td{padding:5px 0;border-top:1px solid #e1d4c2;vertical-align:top}
 #t-d-bi .bx-cmp td+td{text-align:right;font-weight:700;width:48%;overflow-wrap:anywhere;white-space:normal!important}
 #t-d-bi .bx-cmp .win{color:#2f7a3d}
 #t-d-bi .bx-in{display:inline-flex;align-items:center;gap:6px;font-weight:700}
-#t-d-bi .bx-in input{width:130px;font:700 1rem inherit;padding:6px 10px;border-radius:10px;border:1px solid #cbb18b}
+#t-d-bi .bx-in input{width:130px;font-weight:700;font-size:1rem;padding:6px 10px;border-radius:10px;border:1px solid #cbb18b}
 #t-d-bi .bx-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 #t-d-bi .bx-tl div{background:#fbf7ee;color:#29251e;border-radius:12px;padding:10px;font-size:.85rem}
 #t-d-bi .bx-tl div.hl{background:#8b0203;color:#fff}
@@ -2611,7 +2611,7 @@ $('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);i
 #t-d-bi .bx-ch{width:100%;height:auto;display:block;margin-top:10px}
 #t-d-bi .bx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 #t-d-bi .bx-tiles div{background:var(--card,#fff);border:1px solid #e1d4c2;border-radius:14px;padding:12px;font-size:.85rem;color:#4f4639}
-#t-d-bi .bx-tiles b{display:block;font:800 1.5rem/1.1 Montserrat,sans-serif;color:#8b0203}
+#t-d-bi .bx-tiles b{display:block;font:800 1.5rem/1.1 var(--f-num);color:#8b0203}
 @media(max-width:700px){#t-d-bi .bx-flow{grid-template-columns:1fr}#t-d-bi .bx-mid{height:auto;padding:10px 0}#t-d-bi .bx-pipe{display:none}#t-d-bi .bx-cmp,#t-d-bi .bx-tl,#t-d-bi .bx-tiles{grid-template-columns:1fr}}
 html.lite #t-d-bi .bx-coin{display:none}
 </style>
@@ -2649,7 +2649,30 @@ html.lite #t-d-bi .bx-coin{display:none}
   <p class="lede" style="margin-top:6px">Type the total she wants to put in. We split it over 2 years or over 5 years.</p>
   <div class="bx-in" style="margin-top:10px;background:#fbf7ee;color:#29251e;padding:8px 14px;border-radius:12px;flex-wrap:wrap">Total S$ <input id="bx-tot" type="number" min="40000" step="1000" value="100000"> <input type="range" id="bx-tr" min="40000" max="600000" step="10000" value="100000" list="bx-tl2" style="width:260px;accent-color:#8b0203"><datalist id="bx-tl2"><option value="100000"><option value="240000"><option value="300000"><option value="400000"><option value="500000"></datalist><span style="font-weight:400;font-size:.85rem" id="bx-pre"></span></div>
   <div class="bx-cmp" id="bx-cmp"></div>
-  <p class="note" style="margin-top:10px">Bonus and charge rates from the AIA Platinum Wealth Venture 3.0 launch deck (Oct 2026), same as the How it works tab. Launch promo: 2-pay +4% from S$150,000 a year; 5-pay +5% from S$48,000 to S$59,999 and +10% from S$60,000 a year, on top of the usual welcome bonus, worked out on the first year's premium. Not for CPF or SRS. Projected values above do not include the promo.</p>
+  <div class="card" style="margin-top:16px;border:2px solid #2f7a3d">
+  <h3 style="margin-top:0">Why I usually suggest 5-pay: you buy in bit by bit</h3>
+  <p>Putting in the same amount at regular times, whatever the price, is called <b>dollar-cost averaging (DCA)</b>. With 5-pay, her money goes in over 5 years instead of 2:</p>
+  <ul style="margin:6px 0 0 18px;line-height:1.7">
+   <li><b>No need to guess the right time.</b> Nobody knows the bottom. If markets fall, her next premium buys more units at the lower price.</li>
+   <li><b>Less regret.</b> If prices drop right after she starts, only part of her money went in at the higher price.</li>
+   <li><b>More cash in hand.</b> She keeps more money aside for emergencies or a top-up when prices are low.</li>
+   <li><b>Higher bonus rates.</b> 5-pay gives up to 12% welcome bonus (plus up to 10% promo) versus up to 5% (plus 4%) for 2-pay.</li>
+  </ul>
+  <p style="margin-top:8px;font-size:.9rem">The trade-off: a higher supplementary charge in the first 7 years (3.6% vs 2.9% a year), and she is committed for 5 years instead of 2.</p>
+  <button type="button" class="btn" id="bx-apl-btn" style="margin-top:10px">🍎 What is DCA? The apple story</button>
+  <div id="bx-apl" hidden style="margin-top:12px;background:#fbf7ee;color:#29251e;border-radius:14px;padding:16px">
+   <h3 style="margin:0">🍎 Buying apples at the supermarket</h3>
+   <p style="margin:6px 0">Every week you bring S$10 and buy apples at whatever the price is that day.</p>
+   <div id="bx-apl-wk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px"></div>
+   <div id="bx-apl-out" style="margin-top:10px;font-weight:700"></div>
+   <p style="margin:8px 0 0;font-size:.9rem">When apples are expensive your S$10 buys fewer. When they are cheap it buys more. So you automatically buy more at low prices and fewer at high ones, and your average cost ends up <b>below</b> the average price. Same with fund units: that is dollar-cost averaging.</p>
+  </div>
+  <script>(function(){const pr=[2.0,1.25,1.0,0.8,1.25,2.0],b=document.getElementById('bx-apl-btn'),box=document.getElementById('bx-apl'),wk=document.getElementById('bx-apl-wk'),out=document.getElementById('bx-apl-out');
+  function run(){wk.innerHTML='';out.textContent='';let tot=0;pr.forEach((p,i)=>setTimeout(()=>{const n=10/p;tot+=n;const d=document.createElement('div');d.style.cssText='background:#fff;border:1px solid #e1d4c2;border-radius:10px;padding:8px;text-align:center;font-size:.82rem;min-width:0;overflow-wrap:anywhere;word-break:break-all';d.innerHTML='Week '+(i+1)+'<br><b style="font-size:1.05rem">S$'+p.toFixed(2)+'</b> each<br>'+'🍎'.repeat(Math.round(n))+'<br>'+n.toFixed(1)+' apples';wk.appendChild(d);if(i===pr.length-1){const avgP=pr.reduce((a,b)=>a+b)/pr.length,avgC=60/tot;out.innerHTML='You spent S$60 and got '+tot.toFixed(1)+' apples. Average price on the shelf: S$'+avgP.toFixed(2)+'. Your average cost: <span style="color:#2f7a3d">S$'+avgC.toFixed(2)+'</span> per apple.'}},i*500))}
+  b.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)run()}})();</script>
+  <p class="note" style="margin-top:8px">Apple prices are made up to explain the idea. DCA does not guarantee a profit or protect against loss in a falling market.</p>
+</div>
+<p class="note" style="margin-top:10px">Bonus and charge rates from the AIA Platinum Wealth Venture 3.0 launch deck (Oct 2026), same as the How it works tab. Launch promo: 2-pay +4% from S$150,000 a year; 5-pay +5% from S$48,000 to S$59,999 and +10% from S$60,000 a year, on top of the usual welcome bonus, worked out on the first year's premium. Not for CPF or SRS. Projected values above do not include the promo.</p>
   <div class="flag fc-only" style="margin-top:10px"><b>Crystal:</b> you told me on 11 Dec 2026 the promo is extended to 31 Dec 2026. I don't have AIA's extension notice, so drop it into the Inbox if you get one, and check the new policy-start cut-off. The two 5-pay tiers came from your Canva slide, not the launch deck.</div>
   <div class="flag fc-only" style="margin-top:10px"><b>Crystal:</b> only 2-pay has benefit illustrations loaded (S$50k, S$150k, S$200k a year). For a 5-pay value line I need her 5-pay BI from iSMART (at 4% and 8%). Until then 5-pay shows facts only, no projected values. I won't estimate them.</div>
 
@@ -2713,8 +2736,8 @@ const biK=Object.keys(PI).find(k=>PI[k].p===a);
 const row=(l,x,y)=>'<tr><td>'+l+'</td><td>'+x+'</td></tr>';
 const card=(t,ok,p,yrs,min,w,ib,ch,hol,extra,pr)=>'<div class="card"><h3>'+t+'</h3><div class="big">'+f(p)+'<span style="font-size:.9rem;font-weight:600;color:inherit"> a year × '+yrs+'</span></div>'+(ok?'':'<p style="color:#b8202a;font-weight:700">Below the S$'+min.toLocaleString()+' minimum a year</p>')+'<table>'+
 row('All her money is invested by','year '+yrs)+row('Welcome bonus',w?f(w):'none at this size')+row('Launch promo (extra)',pr?'+'+pr*100+'% = '+f(pr*p):'none at this size')+row('<b>Total bonus</b>',f(w+pr*p))+row('Investment bonus, years 8 to 11',f(ib))+row('Supplementary charge, first 7 years',ch+' of policy value a year')+row('Premium holiday charge period',hol+' years')+extra+'</table></div>';
-let tip5='';if(b<24000&&24000*5-T<=30000)tip5=row('Nudge','At S$24,000 a year (S$120,000 total) she gets a 3% welcome bonus: S$720');else if(b<48000&&b>=36000)tip5=row('Nudge','At S$48,000 a year (S$240,000 total) she adds the +5% promo');else if(b<60000&&b>=48000)tip5=row('Nudge','At S$60,000 a year (S$300,000 total) the promo doubles to +10%');
-let tip2='';if(a<150000&&a>=110000)tip2=row('Nudge','At S$150,000 a year (S$300,000 total) she adds the +4% promo');
+let tip5='';if(b<24000&&24000*5-T<=30000)tip5=row('<b style="color:#2f7a3d">💡 TIP FOR MORE MONEY!</b>','At S$24,000 a year (S$120,000 total) she gets a 3% welcome bonus: S$720');else if(b<48000&&b>=36000)tip5=row('<b style="color:#2f7a3d">💡 TIP FOR MORE MONEY!</b>','At S$48,000 a year (S$240,000 total) she adds the +5% promo');else if(b<60000&&b>=48000)tip5=row('<b style="color:#2f7a3d">💡 TIP FOR MORE MONEY!</b>','At S$60,000 a year (S$300,000 total) the promo doubles to +10%');
+let tip2='';if(a<150000&&a>=110000)tip2=row('<b style="color:#2f7a3d">💡 TIP FOR MORE MONEY!</b>','At S$150,000 a year (S$300,000 total) she adds the +4% promo');
 let x2=biK?row('Cash-out value in year 10 at 4% / 8% (AIA BI)',fk(PI[biK][4][9])+' / '+fk(PI[biK][8][9])):row('Projected values','need a BI at this size');
 $('bx-cmp').innerHTML=card('2-pay',ok2,a,2,48000,sw(w2,a),ib2,'2.9%',2,tip2+x2,p2)+card('5-pay',ok5,b,5,18000,sw(w5,b),ib5,'3.6%',5,tip5+row('Projected values','need her 5-pay BI'),p5);
 const notes=[];notes.push(ib2===ib5?'Investment bonus works out the same ('+f(ib2)+').':'');
