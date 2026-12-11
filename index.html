@@ -4170,13 +4170,13 @@ function dvMix(){
   const gf=["AIA Global Equity Fund","AIA Global Technology Fund","AIA Elite Adventurous Fund","AIA Japan Equity Fund","AIA Emerging Markets Equity Fund"].map(n=>RANK[n]).filter(Boolean);
   $("#dv-gf").innerHTML=`<thead><tr><th>Fund</th><th>Rank in class</th><th>1Y</th><th>3Y p.a.</th><th>5Y p.a.</th></tr></thead><tbody>${gf.map(x=>`<tr><td>${esc(x.n.replace("AIA ",""))}</td><td>${x.rk?"#"+x.rk+" of "+x.of:"-"}</td><td>${pc(x.r1)}</td><td>${pc(x.r3)}</td><td>${pc(x.r5)}</td></tr>`).join("")}</tbody>`;
 }
-const DV_HIST=[["Mar 24",.0316,1.046,7.25,1],["Jun 24",.0193,1.066,7.24],["Sep 24",.0180,1.024,7.03],["Dec 24",.0190,1.082,7.02],["Mar 25",.0178,1.018,6.99],["Jun 25",.01755,.998,7.03],["Sep 25",.0184,1.046,7.04],["Dec 25",.01875,1.056,7.10],["Mar 26",.0181,1.030,7.03],["Jun 26",.0190,null,null,2],["Sep 26",.0190,1.053,7.2]];
+const DV_HIST=[["Mar 24",.0316,1.046,7.25,1],["Jun 24",.0193,1.066,7.24],["Sep 24",.0180,1.024,7.03],["Dec 24",.0190,1.082,7.02],["Mar 25",.0178,1.018,6.99],["Jun 25",.01755,.998,7.03],["Sep 25",.0184,1.046,7.04],["Dec 25",.01875,1.056,7.10],["Mar 26",.0181,1.030,7.03],["Jun 26",.0190,1.092,7.0],["Sep 26",.0190,1.053,7.2]];
 function dvRecord(){
   const svg=$("#dv-hist"),W=900,H=300,L=60,R=20,TP=26,B=40,n=DV_HIST.length,mx=.035,X=i=>L+(i+.5)*(W-L-R)/n,Y=v=>H-B-v/mx*(H-TP-B),bw=(W-L-R)/n*.6;
   let s="";[0,.01,.02,.03].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12">S$${v.toFixed(2)}</text>`);
   DV_HIST.forEach(([q,d,nav,y,f],i)=>{s+=`<rect x="${X(i)-bw/2}" y="${Y(d)}" width="${bw}" height="${H-B-Y(d)}" rx="4" fill="${f===2?css('--muted'):css('--accent')}" opacity="${f===2?.5:.9}"><title>${q}: S$${d.toFixed(4)} a unit${y?", "+y+"% a year":""}</title></rect><text x="${X(i)}" y="${Y(d)-6}" text-anchor="middle" font-size="11">${y?y+"%":""}</text><text x="${X(i)}" y="${H-B+18}" text-anchor="middle" font-size="11">${q}</text>`});
   svg.innerHTML=s;
-  $("#dv-hist-n").textContent="Labels show each payout's yearly yield. Mar 2024 was larger because it covered the first period after the October 2023 launch. Jun 2026 (grey) is worked out from the total paid since launch. Dividends are not guaranteed.";
+  $("#dv-hist-n").textContent="Labels show each payout's yearly yield. Mar 2024 was larger because it covered the first period after the October 2023 launch. Source: AIA Global Adventurous Income Fund dividend distribution sheet, updated 18 Sep 2026. Dividends are not guaranteed.";
   const nv=$("#dv-nav"),H2=280,pts=DV_HIST.filter(x=>x[2]);let cum=0;const cumAt=DV_HIST.map(x=>cum+=x[1]);
   const X2=i=>L+(i+.5)*(W-L-R)/n,Y2=v=>H2-B-v/1.4*(H2-TP-B);
   let t="";[0,.5,1,1.4].forEach(v=>t+=`<line x1="${L}" x2="${W-R}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="${css('--line')}"/><text x="${L-8}" y="${Y2(v)+4}" text-anchor="end" font-size="12">S$${v.toFixed(2)}</text>`);
