@@ -2851,112 +2851,154 @@ g+='<circle cx="'+x(n-1)+'" cy="'+y(DD[n-1])+'" r="5" fill="#8b0203"/><text x="'
 </section>
 <section class="panel" id="t-d-draw" hidden>
 <style>
-#t-d-draw .wd{background:#f7f2ea;color:#1d1d1d;border-radius:20px;padding:18px}
-#t-d-draw .wd h2,#t-d-draw .wd h3{color:#1d1d1d}
-#t-d-draw .wd-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
-#t-d-draw .seg{display:inline-flex;border-radius:999px;background:#e8dfd0;padding:3px}
-#t-d-draw .seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font:inherit;font-weight:700;color:#5a5245;cursor:pointer}
-#t-d-draw .seg button.on{background:#7a9a5a;color:#fff}
+#t-d-draw .wd{background:#fbf7ee;color:#29251e;border-radius:20px;padding:18px;font-family:var(--f-body,inherit)}
+#t-d-draw .wd h3{color:#29251e;margin:0}
+#t-d-draw .wd-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:12px}
+#t-d-draw .wd-lab{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#6b6252}
+#t-d-draw .seg{display:inline-flex;border-radius:999px;background:rgba(127,127,127,.15);padding:3px}
+#t-d-draw .seg button{border:0;background:none;padding:7px 15px;border-radius:999px;font:inherit;font-weight:700;color:#29251e;cursor:pointer}
+#t-d-draw .seg button.on{background:#8b0203;color:#fff}
 #t-d-draw .sl{display:flex;align-items:center;gap:10px;flex:1;min-width:240px}
-#t-d-draw .sl input{flex:1;accent-color:#3c8f6e}
-#t-d-draw .opt{border-radius:16px;padding:14px 16px;margin-top:12px;background:#e9dfcf}
-#t-d-draw .opt.o2{background:linear-gradient(90deg,#f1e6d4,#d8c09a)}
-#t-d-draw .opt h3{margin:0 0 8px;font-size:1.15rem}
+#t-d-draw .sl input[type=range]{flex:1;accent-color:#8b0203;height:28px}
+#t-d-draw .big{font:800 1.25rem var(--f-num);color:#8b0203}
+#t-d-draw .step{display:inline-flex;align-items:center;gap:6px}
+#t-d-draw .step button{width:40px;height:40px;border-radius:50%;border:2px solid #8b0203;background:#fff;color:#8b0203;font:800 1.3rem/1 var(--f-num);cursor:pointer}
+#t-d-draw .step input{width:74px;height:44px;text-align:center;font:800 1.5rem var(--f-num);color:#8b0203;border:2px solid #8b0203;border-radius:12px;background:#fff}
+#t-d-draw .chips{display:inline-flex;flex-wrap:wrap;gap:5px}
+#t-d-draw .chips button{border:1px solid #cfc4ad;background:#fff;border-radius:999px;padding:5px 11px;font:700 .85rem var(--f-num);color:#29251e;cursor:pointer}
+#t-d-draw .opt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0}
+#t-d-draw .opt-tabs button{border:2px solid #d9cdb4;background:#fff;border-radius:16px 16px 0 0;border-bottom:0;padding:12px 14px;text-align:left;font:inherit;color:#29251e;cursor:pointer;opacity:.6}
+#t-d-draw .opt-tabs button b{display:block;font:800 1.15rem var(--f-num)}
+#t-d-draw .opt-tabs button span{font-size:.85rem}
+#t-d-draw .opt-tabs button.on{opacity:1;border-color:#b8962e;background:#fff8e1;box-shadow:inset 0 5px 0 #b8962e}
+#t-d-draw .stage{border:2px solid #b8962e;border-radius:0 0 16px 16px;background:#fff;padding:12px 14px 14px}
+#wd-svg{width:100%;height:auto;display:block}
+#t-d-draw .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;font-weight:700;color:#29251e;margin:2px 0 4px}#t-d-draw .lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+#wd-svg text{font-family:var(--f-num)}
 #t-d-draw .res{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-#t-d-draw .res div{background:#fffdf8;border-radius:12px;padding:10px 12px}
-#t-d-draw .res b{display:block;font-size:1.35rem;color:#1d5c48}
-#t-d-draw .res span{font-size:.82rem;color:#5a5245}
-#t-d-draw .cmp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-#t-d-draw .cmp3 div{background:#fffdf8;border-radius:12px;padding:10px 12px;text-align:center}
-#t-d-draw .cmp3 div.on{outline:3px solid #3c8f6e}
-#t-d-draw .cmp3 b{display:block;font-size:1.3rem;color:#7a5a1e}
-#wd-svg{width:100%;height:auto;display:block;margin-top:6px}
-#t-d-draw .note{color:#5a5245}
-#t-d-draw .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:#5a5245;margin-top:6px}#t-d-draw .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-@media(max-width:720px){#t-d-draw .sl{flex-wrap:wrap;min-width:100%}#t-d-draw .sl label{width:100%}#t-d-draw .sl input{width:100%}#t-d-draw .res{grid-template-columns:1fr 1fr}#t-d-draw .cmp3{grid-template-columns:1fr}}
+#t-d-draw .res div{background:#fbf7ee;border-radius:14px;padding:10px 12px}
+#t-d-draw .res b{display:block;font:800 1.5rem var(--f-num);color:#29251e}
+#t-d-draw .res span{font-size:.82rem;color:#4f4639}
+#t-d-draw .res div.gold{background:linear-gradient(135deg,#f9dc6b,#f4c430);box-shadow:0 6px 16px -8px #b8962e}
+#t-d-draw .res div.gold b{color:#5a3f00}#t-d-draw .res div.gold span{color:#5a3f00}
+#t-d-draw .res div.tot{background:#8b0203}#t-d-draw .res div.tot b,#t-d-draw .res div.tot span{color:#fff}
+#t-d-draw .say{margin:10px 0 0;font-size:.95rem;color:#29251e}
+#t-d-draw .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px}
+#t-d-draw .vs>div{background:#fff;border-radius:14px;padding:12px 14px;border:2px solid #e6dcc6}
+#t-d-draw .vs b{font:800 1.4rem var(--f-num);color:#8b0203;display:block}
+#t-d-draw .vs i{font-style:normal;font-weight:800;color:#6b6252}
+#t-d-draw .note{color:#4f4639!important}
+@keyframes wdcoin{0%{transform:translateY(-26px) scale(.4);opacity:0}70%{transform:translateY(3px) scale(1.08);opacity:1}100%{transform:none;opacity:1}}
+#wd-svg .coin{animation:wdcoin .45s ease-out both;transform-box:fill-box;transform-origin:center}
+html.lite #wd-svg .coin{animation:none}
+@media(prefers-reduced-motion:reduce){#wd-svg .coin{animation:none}}
+@media(max-width:720px){#t-d-draw .res{grid-template-columns:1fr 1fr}#t-d-draw .vs{grid-template-columns:1fr}#t-d-draw .sl{min-width:100%;flex-wrap:wrap}#t-d-draw .sl input[type=range]{min-width:100%}#t-d-draw .opt-tabs button span{display:none}}
 </style>
 <div class="eyebrow">Drawing your money</div>
-<h2>Wealth Growth &amp; Income Venture: how you take it out</h2>
-<p class="lede">Put money in for 2 or 5 years. Then choose: take the dividends out every year (Option 1), or leave it to grow and take a lump sum later (Option 2). Drag the sliders to see both.</p>
+<h2>How you take your money out</h2>
+<p class="lede">You pay for 2 or 5 years. After that you choose: collect the dividends every year like a salary, or leave it alone and take one big sum later.</p>
 <div class="wd">
- <div class="wd-top">
+ <div class="wd-row">
   <span class="seg" id="wd-pl"><button data-v="2" class="on">2-pay</button><button data-v="5">5-pay</button></span>
-  <div class="sl"><label for="wd-p"><b id="wd-pl-l">S$50,000 a year × 2</b></label><input type="range" id="wd-p" min="48000" max="300000" step="1000" value="50000"></div>
+  <div class="sl"><span class="big" id="wd-pl-l"></span><input type="range" id="wd-p" min="48000" max="300000" step="1000" value="50000" aria-label="Amount a year"></div>
  </div>
- <div class="wd-top">
-  <div class="sl"><label for="wd-age">Age today <b id="wd-age-l">40</b></label><input type="range" id="wd-age" min="20" max="70" value="40"></div>
-  <span>Dividend <span class="seg" id="wd-d"><button data-v="5">5%</button><button data-v="6">6%</button><button data-v="7" class="on">7%</button></span></span>
-  <span>Capital growth <span class="seg" id="wd-g"><button data-v="0" class="on">0%</button><button data-v="1">1%</button></span></span>
+ <div class="wd-row">
+  <span class="wd-lab">Age today</span>
+  <span class="step"><button type="button" id="wd-am" aria-label="Younger">&#8722;</button><input type="number" id="wd-age" min="18" max="75" value="40" inputmode="numeric" aria-label="Age today"><button type="button" id="wd-ap" aria-label="Older">+</button></span>
+  <span class="chips" id="wd-ac"><button>25</button><button>30</button><button>35</button><button>40</button><button>45</button><button>50</button><button>55</button><button>60</button></span>
  </div>
- <div class="lg"><span><i style="background:#2f8f8a;opacity:.6"></i>Paid in</span><span><i style="background:#d8c09a"></i>Value if left to grow</span><span><i style="background:#b8872f"></i>Your lump sum</span><span><i style="background:#3c8f6e;height:3px"></i>Value while drawing</span><span><i style="background:#3c8f6e"></i>Dividends drawn (under the line)</span></div>
- <svg id="wd-svg" viewBox="0 0 960 300" role="img" aria-label="Timeline of payments, dividends drawn and value"></svg>
- <div class="opt">
-  <h3>Option 1: draw the dividend every year</h3>
-  <div class="wd-top" style="margin:0">
-   <div class="sl"><label for="wd-s">Start drawing at age <b id="wd-s-l"></b></label><input type="range" id="wd-s" min="1" max="30" value="1"></div>
-   <div class="sl"><label for="wd-e">Keep drawing until age <b id="wd-e-l"></b></label><input type="range" id="wd-e" min="50" max="100" value="85"></div>
+ <div class="wd-row">
+  <span><span class="wd-lab">Dividend a year</span> <span class="seg" id="wd-d"><button data-v="5">5%</button><button data-v="6">6%</button><button data-v="7" class="on">7%</button></span></span>
+  <span><span class="wd-lab">Fund price growth</span> <span class="seg" id="wd-g"><button data-v="0" class="on">0%</button><button data-v="1">1%</button></span></span>
+ </div>
+ <div class="opt-tabs" id="wd-opt">
+  <button type="button" data-v="1" class="on"><b>&#129689; Option 1: yearly income</b><span>Collect the dividends every year</span></button>
+  <button type="button" data-v="2"><b>&#128176; Option 2: one lump sum</b><span>Leave it to grow, take it all later</span></button>
+ </div>
+ <div class="stage">
+  <div id="wd-o1">
+   <div class="wd-row" style="margin:4px 0 6px">
+    <div class="sl"><span class="wd-lab">Start collecting at age</span><span class="big" id="wd-s-l"></span><input type="range" id="wd-s" min="1" max="40" value="1" aria-label="Start collecting"></div>
+    <div class="sl"><span class="wd-lab">Until age</span><span class="big" id="wd-e-l"></span><input type="range" id="wd-e" min="50" max="100" value="85" aria-label="Collect until"></div>
+   </div>
   </div>
-  <div class="res">
-   <div><b id="wd-r1"></b><span>about this much a year when you start</span></div>
-   <div><b id="wd-r2"></b><span>total dividends drawn</span></div>
-   <div><b id="wd-r3"></b><span>cash value still left</span></div>
-   <div><b id="wd-r4"></b><span>total benefits (drawn + left)</span></div>
+  <div id="wd-o2" hidden>
+   <div class="wd-row" style="margin:4px 0 6px"><div class="sl"><span class="wd-lab">Take it all at age</span><span class="big" id="wd-l-l"></span><input type="range" id="wd-l" min="1" max="60" value="10" aria-label="Lump sum age"></div></div>
   </div>
-  <p class="note" id="wd-t1" style="margin:8px 0 0"></p>
+  <div class="lg" id="wd-lg"></div>
+  <svg id="wd-svg" viewBox="0 0 960 380" role="img" aria-label="Chart of your money over time"></svg>
+  <div class="res" id="wd-res"></div>
+  <p class="say" id="wd-say"></p>
  </div>
- <div class="opt o2">
-  <h3>Option 2: leave it to grow, take a lump sum</h3>
-  <div class="wd-top" style="margin:0"><div class="sl"><label for="wd-l">Take it all at age <b id="wd-l-l"></b></label><input type="range" id="wd-l" min="1" max="45" value="10"></div></div>
-  <div class="cmp3" id="wd-c3"></div>
- </div>
- <p class="note" style="margin-top:10px">Projection, not a guarantee. Built from AIA benefit illustrations at 4% and 8% (2-pay S$50k / S$150k / S$200k a year; 5-pay S$20k a year), blended to the dividend and growth you pick; 5-pay uses AIA's 5-pay BI (S$20,000 a year, Nov 2026). Includes welcome bonus and the launch promo where the size qualifies; the BI runs to year 40, and later years carry on its year 35 to 40 trend. Dividends are not guaranteed and can be paid partly out of capital. Usual compliance checks apply before showing a client.</p>
+ <div class="vs" id="wd-vs"></div>
+ <p class="note" style="margin-top:12px;font-size:.82rem">The plan runs until age 100, so the sliders stop there. Projection, not a guarantee. Built from AIA benefit illustrations at 4% and 8% (2-pay S$50k / S$150k / S$200k a year; 5-pay S$20k a year), blended to the dividend and growth you pick. Includes welcome bonus and the launch promo where the size qualifies; the illustrations run to year 40, and later years carry on that trend. Dividends are not guaranteed and can be paid partly out of capital. Usual compliance checks apply before showing a client.</p>
 </div>
 <script>(function(){
 const PI={A:{p:50000,4:[19900,39800,49500,59200,68800,78300,87700,100900,104400,108000,111700,115000,118400,121900,125500,129200,133100,137000,141100,145200],8:[20700,42100,54500,67700,81700,96700,112600,134300,144200,154800,166200,177800,190200,203400,217600,232800,249100,266400,285000,304900],far:{4:[168000,194400,225000,260300],8:[427200,598400,838400,1174600]}},
 F:{p:20000,five:1,4:[7900,15700,29400,46700,67700,76600,85200,97900,101400,104900,108500,111700,115000,118400,121900,125500,129200,133100,137000,141100],8:[8200,16700,31700,51400,76100,89300,103300,123300,132400,142200,152700,163300,174700,186900,199900,213900,228800,244800,261800,280100],far:{4:[163200,188800,218500,252800],8:[392400,549800,770200,1079100]}},
 C:{p:150000,4:[60900,122200,152100,181700,211100,240200,269000,309200,319700,330600,341700,351700,361900,372400,383300,394400,405900,417700,429900,442400],8:[63300,129400,167400,207800,250800,296500,345100,411600,441700,473900,508300,543500,581100,621400,664400,710400,759600,812300,868500,928700],far:{4:[510600,589300],8:[1298000,1814200]}},
 D:{p:200000,4:[81200,162900,202800,242300,281400,320300,358700,412200,426300,440700,455600,468900,482500,496600,511000,525900,541200,556900,573100,589800],8:[84400,172600,223200,277000,334400,395300,460100,548800,588900,631800,677700,724700,774800,828500,885900,947300,1012900,1083000,1158000,1238200],far:{4:[680800,785800],8:[1730700,2419000]}}};
-const EX=[.6,.6,.5,.4,.3,.2,.1],H=60;
+const EX=[.6,.6,.5,.4,.3,.2,.1],H=82;
 const wb=P=>P>=138000?[.02,.03]:P>=84000?[.02,0]:[0,0],pr=P=>P>=150000?.04:0,wb5=P=>P>=42000?[.03,.04,.05]:P>=24000?[.03,0,0]:[0,0,0],pr5=P=>P>=60000?.10:P>=48000?.05:0;
 const refK=P=>P>=175000?'D':P>=138000?'C':'A';
-const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG'),fk=n=>n>=1e6?'S$'+(n/1e6).toFixed(2)+'m':'S$'+Math.round(n/1000).toLocaleString('en-SG')+'k';
-function fBI(k,rate){const p=PI[k],w=p.five?wb5(p.p):wb(p.p),Y=p.five?5:2,sv=p[rate],G=[];let prev=0;for(let t=1;t<=20;t++){const av=sv[t-1]/(1-(EX[t-1]||0));const inf=t<=Y?p.p+(w[t-1]||0)*p.p:0;G[t]=av/(prev+inf);prev=av}const pts=[sv[19],...p.far[rate]];let g=1;for(let t=21;t<=60;t++){const i=Math.floor((t-21)/5);if(i<pts.length-1)g=Math.pow(pts[i+1]/pts[i],.2);G[t]=g}return G}
-let PL='2',P=50000,D=7,GR=0,AGE=40;
-/* charge factor per year (net of growth), blended between the 4% and 8% BI */
+const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG'),fk=n=>n>=1e6?'S$'+(n/1e6).toFixed(2)+'m':n>=10000?'S$'+Math.round(n/1000).toLocaleString('en-SG')+'k':'S$'+(n/1000).toFixed(1)+'k';
+function fBI(k,rate){const p=PI[k],w=p.five?wb5(p.p):wb(p.p),Y=p.five?5:2,sv=p[rate],G=[];let prev=0;for(let t=1;t<=20;t++){const av=sv[t-1]/(1-(EX[t-1]||0));const inf=t<=Y?p.p+(w[t-1]||0)*p.p:0;G[t]=av/(prev+inf);prev=av}const pts=[sv[19],...p.far[rate]];let g=1;for(let t=21;t<=H;t++){const i=Math.floor((t-21)/5);if(i<pts.length-1)g=Math.pow(pts[i+1]/pts[i],.2);G[t]=g}return G}
+let PL='2',P=50000,D=7,GR=0,AGE=40,OPT=1;
 function chg(){const k=PL==='5'?'F':refK(P),a=fBI(k,'4'),b=fBI(k,'8'),rr=(GR+D)/100,w=(rr*100-4)/4,c=[];for(let t=1;t<=H;t++)c[t]=a[t]/1.04+(b[t]/1.08-a[t]/1.04)*w;return c}
-/* run: draw dividends from year S to year E (0 = never), return rows */
-function run(S,E){const c=chg(),five=PL==='5',Y=five?5:2,w=five?wb5(P):wb(P),q=five?pr5(P):pr(P),adj=1,rows=[];let av=0;
- for(let t=1;t<=H;t++){const inf=t<=Y?P+(w[t-1]||0)*P+(t===1?q*P:0):0;const st=av+inf;const draw=S&&t>=S&&t<=E;const div=st*D/100;const rr=draw?GR/100:(GR+D)/100;av=st*(1+rr)*c[t]*(t<=7?adj:1);rows.push({t,pay:t<=Y?P:0,div:draw?div:0,v:av,cv:av*(1-(EX[t-1]||0))})}return rows}
-function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);draw()})}
+function run(S,E){const c=chg(),five=PL==='5',Y=five?5:2,w=five?wb5(P):wb(P),q=five?pr5(P):pr(P),rows=[];let av=0;
+ for(let t=1;t<=H;t++){const inf=t<=Y?P+(w[t-1]||0)*P+(t===1?q*P:0):0;const st=av+inf;const dr=S&&t>=S&&t<=E;const div=st*D/100;const rr=dr?GR/100:(GR+D)/100;av=st*(1+rr)*c[t];rows.push({t,div:dr?div:0,v:av,cv:av*(1-(EX[t-1]||0))})}return rows}
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);draw(1)})}
 seg('wd-pl',v=>{PL=v;const sl=$('wd-p');sl.min=v==='5'?18000:48000;P=v==='5'?20000:50000;sl.value=P});
-seg('wd-d',v=>D=+v);seg('wd-g',v=>GR=+v);
-['wd-p','wd-age','wd-s','wd-e','wd-l'].forEach(id=>$(id).oninput=()=>draw());
-function draw(){P=+$('wd-p').value;AGE=+$('wd-age').value;const Y=PL==='5'?5:2;
- $('wd-pl-l').textContent=f(P)+' a year × '+Y+' = '+f(P*Y);$('wd-age-l').textContent=AGE;
- const sS=$('wd-s'),sE=$('wd-e'),sL=$('wd-l');sE.min=AGE+Math.max(2,+sS.value);sE.max=Math.min(100,AGE+H);if(+sE.value<+sE.min)sE.value=sE.min;sL.max=Math.min(45,100-AGE);if(+sL.value>+sL.max)sL.value=sL.max;
- const S=+sS.value,E=+sE.value-AGE,L=+sL.value;
- $('wd-s-l').textContent=(AGE+S)+' (policy year '+S+')';$('wd-e-l').textContent=AGE+E;$('wd-l-l').textContent=(AGE+L)+' (year '+L+')';
- const r=run(S,E),tot=r.slice(0,E).reduce((a,x)=>a+x.div,0),left=r[E-1].cv,first=r[S-1].div;
- $('wd-r1').textContent='~'+fk(first);$('wd-r2').textContent=f(tot);$('wd-r3').textContent='~'+f(left);$('wd-r4').textContent=f(tot+left);
- const r0=run(0,0),dep=P*Y;
- $('wd-t1').innerHTML='From age '+(AGE+S)+' to '+(AGE+E)+' ('+(E-S+1)+' years). You put in '+f(dep)+'; you take out <b>'+(tot/dep).toFixed(1)+'×</b> that in dividends and still have '+fk(left)+' left. Start later and each year\'s dividend is bigger, because the money grew longer first.'+(S<=7?' <i>Policy-year '+S+' is inside the 7-year charge period; check the BI for how dividend payouts are treated then.</i>':'');
- const ls=[L,Math.min(L+10,H),Math.min(L+15,H)];
- $('wd-c3').innerHTML=ls.map((y,i)=>'<div class="'+(i?'':'on')+'"><span class="note">'+(i?'wait '+(i===1?10:15)+' more years, ':'')+'at age '+(AGE+y)+'</span><b>'+f(r0[y-1].cv)+'</b><span class="note">'+(r0[y-1].cv/dep).toFixed(1)+'× what you put in</span></div>').join('');
- /* svg */
- const g=$('wd-svg'),N=Math.max(E,L,10)+1,W=960,X0=60,X1=930,yB=220,xw=(X1-X0)/N,mx=Math.max(r0[L-1].cv,...r.slice(0,E).map(x=>x.v),dep)*1.1,hh=v=>v/mx*170;
- let o='<rect x="0" y="0" width="960" height="300" fill="none"/>';
- for(let t=1;t<=N;t++){const x=X0+(t-1)*xw,R=r0[t-1];
-  if(t<=Y)o+=`<rect x="${x+2}" y="${yB-hh(P*t)}" width="${xw-4}" height="${hh(P*t)}" rx="3" fill="#2f8f8a" opacity=".55"/>`;
-  if(t<=L)o+=`<rect x="${x+2}" y="${yB-hh(R.cv)}" width="${xw-4}" height="${hh(R.cv)}" rx="3" fill="${t===L?'#b8872f':'#d8c09a'}" opacity="${t===L?1:.6}"/>`;
-  const d=r[t-1];if(d.div)o+=`<rect x="${x+xw*.25}" y="${yB+8}" width="${xw*.5}" height="${Math.max(3,d.div/first*36)}" rx="2" fill="#3c8f6e"/>`}
- o+=`<path d="M${r.slice(0,N).map((x,i)=>(X0+(i+.5)*xw)+','+(yB-hh(x.v))).join(' L')}" fill="none" stroke="#3c8f6e" stroke-width="3"/>`;
- o+=`<line x1="${X0}" y1="${yB}" x2="${X1}" y2="${yB}" stroke="#1d1d1d" stroke-width="2"/>`;
- const lab=(t,txt,c)=>{const x=X0+(t-.5)*xw;return `<circle cx="${x}" cy="${yB}" r="17" fill="${c}"/><text x="${x}" y="${yB+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${txt}</text>`};
- o+=lab(1,AGE,'#8a7d68')+(Y>2?lab(Y,AGE+Y,'#2f8f8a'):'')+(S>2&&Math.abs(S-Y)>1&&Math.abs(S-L)>1?lab(S,AGE+S,'#3c8f6e'):'')+lab(Math.min(E,N),AGE+E,'#3c8f6e')+lab(L,AGE+L,'#b8872f');
- 
- o+=`<text x="${X0+(L-.5)*xw}" y="${yB-hh(r0[L-1].cv)-8}" text-anchor="middle" font-size="14" font-weight="800" fill="#7a5a1e">${fk(r0[L-1].cv)}</text>`;
- g.innerHTML=o}
-draw();
+seg('wd-d',v=>D=+v);seg('wd-g',v=>GR=+v);seg('wd-opt',v=>{OPT=+v;$('wd-o1').hidden=OPT!==1;$('wd-o2').hidden=OPT!==2});
+['wd-p','wd-s','wd-e','wd-l'].forEach(id=>$(id).oninput=()=>draw(0));
+const setAge=a=>{a=Math.max(18,Math.min(75,Math.round(a)||40));$('wd-age').value=a;draw(1)};
+$('wd-age').onchange=e=>setAge(+e.target.value);$('wd-am').onclick=()=>setAge(+$('wd-age').value-1);$('wd-ap').onclick=()=>setAge(+$('wd-age').value+1);
+document.querySelectorAll('#wd-ac button').forEach(b=>b.onclick=()=>setAge(+b.textContent));
+const RED='#8b0203',GOLD='#f4c430',GOLDD='#b8962e',GRN='#2f7a3d',INK='#29251e';
+function draw(anim){P=+$('wd-p').value;AGE=+$('wd-age').value;const Y=PL==='5'?5:2,dep=P*Y,TOP=100-AGE;
+ $('wd-pl-l').textContent=f(P)+' a year × '+Y+' years = '+f(dep);
+ const sS=$('wd-s'),sE=$('wd-e'),sL=$('wd-l');sS.max=Math.min(40,TOP-5);if(+sS.value>+sS.max)sS.value=sS.max;sE.max=100;sE.min=AGE+Math.max(3,+sS.value+1);if(+sE.value<+sE.min)sE.value=sE.min;sL.max=TOP;if(+sL.value>TOP)sL.value=TOP;
+ const S=+sS.value,E=Math.min(+sE.value-AGE,TOP),L=+sL.value;
+ $('wd-s-l').textContent=AGE+S;$('wd-e-l').textContent=AGE+E;$('wd-l-l').textContent=AGE+L;
+ const r=run(S,E),r0=run(0,0),tot=r.slice(0,E).reduce((a,x)=>a+x.div,0),left=r[E-1].cv,first=r[S-1].div,lump=r0[L-1].cv,avg=tot/(E-S+1);
+ /* chart */
+ const g=$('wd-svg'),small=innerWidth<640,W=small?350:960,Ht=small?300:380;g.setAttribute('viewBox','0 0 '+W+' '+Ht);
+ const fs=small?13:15,X0=small?8:20,X1=W-(small?8:20),yB=Ht-(small?44:48),yT=small?70:76;
+ const ghosts=OPT===2?[L+10,L+15].filter(y=>y<=TOP):[];
+ const N=OPT===1?E:Math.max(L,...ghosts,Y+3);const xw=(X1-X0)/N,bw=Math.max(1.5,xw-(xw>8?3:1));
+ const mx=(OPT===1?Math.max(dep,...r.slice(0,E).map(x=>x.v)):Math.max(dep,lump,...ghosts.map(y=>r0[y-1].cv)))*1.02,hh=v=>v/mx*(yB-yT);
+ const X=t=>X0+(t-1)*xw+(xw-bw)/2;let o='';
+ const tag=(x,y,txt,bg,fg,anchor)=>{const w=txt.length*fs*.56+16;let x0=anchor==='m'?x-w/2:anchor==='e'?x-w:x;x0=Math.max(2,Math.min(W-w-2,x0));return `<rect x="${x0}" y="${y-fs-6}" width="${w}" height="${fs+12}" rx="${(fs+12)/2}" fill="${bg}"/><text x="${x0+w/2}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${fg}">${txt}</text>`};
+ for(let t=1;t<=N;t++){const R=OPT===1?r[t-1]:r0[t-1],paid=Math.min(t,Y)*P,isL=OPT===2&&t===L,isG=ghosts.includes(t);
+  if(OPT===2&&t>L&&!isG){o+=`<rect x="${X(t)}" y="${yB-hh(R.cv)}" width="${bw}" height="${hh(R.cv)}" rx="${Math.min(3,bw/2)}" fill="${GRN}" opacity=".22"><title>Age ${AGE+t}: about ${f(R.cv)}</title></rect>`;continue}
+  const v=OPT===1?R.v:R.cv;
+  if(isG){o+=`<rect x="${X(t)}" y="${yB-hh(v)}" width="${Math.max(bw,10)}" height="${hh(v)}" rx="3" fill="#fff8e1" stroke="${GOLDD}" stroke-width="2" stroke-dasharray="5 4"/>`;continue}
+  o+=`<rect x="${X(t)}" y="${yB-hh(v)}" width="${isL?Math.max(bw,12):bw}" height="${hh(v)}" rx="${Math.min(3,bw/2)}" fill="${isL?GOLD:t<=Y?RED:GRN}" ${isL?`stroke="${GOLDD}" stroke-width="2"`:''} opacity="${isL||t<=Y?1:.75}"><title>Age ${AGE+t}: about ${f(v)}</title></rect>`;
+  if(OPT===1&&R.div){const cr=Math.max(2.5,Math.min(11,xw/2-.5)),cy=yB-hh(v)-cr-4;o+=`<g class="coin" ${anim?`style="animation-delay:${Math.min(1.6,(t-S)*.035)}s"`:'style="animation:none"'}><circle cx="${X(t)+bw/2}" cy="${cy}" r="${cr}" fill="${GOLD}" stroke="${GOLDD}" stroke-width="${cr>5?1.6:.8}"/>${cr>=7?`<text x="${X(t)+bw/2}" y="${cy+cr*.42}" text-anchor="middle" font-size="${cr*1.15}" font-weight="800" fill="#6b4e00">$</text>`:''}<title>Age ${AGE+t}: about ${f(R.div)} dividend</title></g>`}}
+ o+=`<line x1="${X0}" y1="${yB}" x2="${X1}" y2="${yB}" stroke="${INK}" stroke-width="2"/>`;
+ /* age axis */
+ const stepA=N>50?10:N>24?5:N>12?2:1;for(let t=1;t<=N;t++){const a=AGE+t;if(t===1||a%stepA===0)o+=`<text x="${X(t)+bw/2}" y="${yB+fs+4}" text-anchor="middle" font-size="${fs-2}" fill="#6b6252" font-weight="700">${a}</text>`}
+ o+=`<text x="${X0}" y="${yB+fs*2+10}" font-size="${fs-2}" fill="#6b6252" font-weight="700">AGE</text>`;
+ /* labels */
+ if(OPT===1){
+  const sx=X(S)+bw/2,ex=X(E)+bw/2,cyTop=yT-30;
+  o+=`<line x1="${sx}" y1="${cyTop+8}" x2="${ex}" y2="${cyTop+8}" stroke="${GOLDD}" stroke-width="2"/><line x1="${sx}" y1="${cyTop+2}" x2="${sx}" y2="${cyTop+14}" stroke="${GOLDD}" stroke-width="2"/><line x1="${ex}" y1="${cyTop+2}" x2="${ex}" y2="${cyTop+14}" stroke="${GOLDD}" stroke-width="2"/>`;
+  o+=tag((sx+ex)/2,cyTop+fs/2+8,'🪙 about '+fk(avg)+' a year, age '+(AGE+S)+' to '+(AGE+E),GOLD,'#5a3f00','m');
+ }else{const lx=X(L)+Math.max(bw,12)/2,ly=yB-hh(lump);
+  o+=tag(lx,Math.max(fs+8,ly-12),'💰 LUMP SUM '+fk(lump)+' at age '+(AGE+L),GOLD,'#5a3f00','m');
+  if(hh(lump)>90&&Math.max(bw,12)>=12)o+=`<text transform="translate(${lx+4},${yB-10}) rotate(-90)" font-size="11" font-weight="800" fill="#5a3f00" letter-spacing="2">LUMP SUM</text>`;
+  ghosts.forEach((y,i)=>{const gx=X(y)+Math.max(bw,10)/2,gy=yB-hh(r0[y-1].cv);o+=tag(gx,Math.max(fs+8,gy-10),'wait '+(i?15:10)+' yrs: '+fk(r0[y-1].cv),'#fff8e1','#5a3f00','m')})}
+ g.innerHTML=o;
+ $('wd-lg').innerHTML='<span><i style="background:'+RED+'"></i>You pay in '+fk(dep)+'</span><span><i style="background:'+GRN+'"></i>'+(OPT===1?'Your money, still invested':'Growing, untouched')+'</span>'+(OPT===1?'<span><i style="background:'+GOLD+';border-radius:50%;border:1.5px solid '+GOLDD+'"></i>Dividend paid to you each year</span>':'<span><i style="background:'+GOLD+';border:1.5px solid '+GOLDD+'"></i>Your lump sum</span><span><i style="background:#fff8e1;border:1.5px dashed '+GOLDD+'"></i>If you wait longer</span>');
+ /* tiles */
+ if(OPT===1){$('wd-res').innerHTML='<div class="gold"><b>🪙 '+fk(avg)+'</b><span>a year on average, from age '+(AGE+S)+'</span></div><div class="gold"><b>'+f(tot)+'</b><span>total dividends collected by '+(AGE+E)+'</span></div><div><b>'+f(left)+'</b><span>still in the plan at '+(AGE+E)+'</span></div><div class="tot"><b>'+f(tot+left)+'</b><span>total = collected + still there</span></div>';
+  $('wd-say').innerHTML='You put in <b>'+f(dep)+'</b>. Over '+(E-S+1)+' years you collect <b>'+(tot/dep).toFixed(1)+'×</b> that in dividends, and about '+fk(left)+' is still yours at '+(AGE+E)+'. <b>Start later and each year\'s payout is bigger</b>, because the money grew first.'+(S<=7?' <i>Collecting in the first 7 years: check the BI for how payouts are treated then.</i>':'')}
+ else{$('wd-res').innerHTML='<div class="gold"><b>💰 '+f(lump)+'</b><span>lump sum at age '+(AGE+L)+'</span></div>'+ghosts.map((y,i)=>'<div><b>'+f(r0[y-1].cv)+'</b><span>if you wait '+(i?15:10)+' more years (age '+(AGE+y)+')</span></div>').join('')+'<div class="tot"><b>'+(lump/dep).toFixed(1)+'×</b><span>what you put in ('+f(dep)+')</span></div>';
+  $('wd-say').innerHTML='Nothing is taken out along the way, so dividends are reinvested and the money keeps growing. <b>The longer you wait, the bigger the lump sum.</b>'+(L<=7?' <i>Taking it out in the first 7 years has early-exit charges, already taken off this number.</i>':'')}
+ $('wd-vs').innerHTML='<div><span class="wd-lab">Option 1 · yearly income</span><b>'+f(tot+left)+'</b>about '+fk(avg)+' a year from '+(AGE+S)+' to '+(AGE+E)+', plus '+fk(left)+' still there</div><i>or</i><div><span class="wd-lab">Option 2 · lump sum</span><b>'+f(lump)+'</b>all at once at age '+(AGE+L)+'</div>';
+}
+draw(1);
+document.querySelectorAll('nav.tabs button[data-t="d-draw"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>draw(1),60)));
 })();</script>
 </section>
 
