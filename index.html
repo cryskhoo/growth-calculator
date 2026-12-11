@@ -2626,12 +2626,13 @@ html.lite #t-d-bi .bx-coin{display:none}
 
   <div class="bx-stage">
   <div class="bx-bar">
-    <span style="display:inline-flex;align-items:center;gap:8px"><b>Size</b><input type="range" id="bx-size" min="48000" max="300000" step="1000" value="50000" list="bx-sz-l" style="width:240px;accent-color:#8b0203"><datalist id="bx-sz-l"><option value="50000"><option value="84000"><option value="100000"><option value="138000"><option value="150000"><option value="200000"><option value="250000"><option value="300000"></datalist><span id="bx-size-l" style="font-weight:800;min-width:130px">S$50,000 a year</span></span>
+    <span><b>Plan</b><span class="bx-seg" id="bx-pl"><button data-v="2" class="on">2-pay</button><button data-v="5">5-pay</button></span></span><span style="display:inline-flex;align-items:center;gap:8px"><b>Size</b><input type="range" id="bx-size" min="48000" max="300000" step="1000" value="50000" list="bx-sz-l" style="width:240px;accent-color:#8b0203"><datalist id="bx-sz-l"><option value="50000"><option value="84000"><option value="100000"><option value="138000"><option value="150000"><option value="200000"><option value="250000"><option value="300000"></datalist><span id="bx-size-l" style="font-weight:800;min-width:130px">S$50,000 a year</span></span>
     <span><b>Basis</b><span class="bx-seg" id="bx-rate"><button data-v="u" class="on">My usual</button><button data-v="4">AIA BI 4%</button><button data-v="8">AIA BI 8%</button></span></span><span id="bx-usual"><b>Growth</b><span class="bx-seg" id="bx-g"><button data-v="0">0%</button><button data-v="1" class="on">1%</button></span> <b style="margin-left:8px">Dividend</b><span class="bx-seg" id="bx-d"><button data-v="5">5%</button><button data-v="6" class="on">6%</button><button data-v="7">7%</button></span></span>
     <span><b>Years</b><span class="bx-seg" id="bx-yrs"><button data-v="10" class="on">10</button><button data-v="20">20</button><button data-v="30">30</button></span></span>
     <button class="btn" id="bx-play" type="button" style="padding:6px 14px;font-size:.85rem">▶ Play again</button>
   </div>
   <div id="bx-bon" style="font-size:.9rem;margin:4px 0 2px"></div>
+  <div id="bx-5msg" hidden style="margin:14px 0;padding:18px;border:2px dashed #b8962e;border-radius:14px;text-align:center"><b>5-pay chart coming once I have her 5-pay benefit illustration.</b><br>The bonus line above and the angpao already show her 5-pay bonuses. Use the 2-pay vs 5-pay comparison below for the side-by-side.</div>
 
   <div class="bx-flow" id="bx-flow">
     <div class="bx-pk"><small>Left pocket · bank</small><div class="v" id="bx-left">S$100k</div><p id="bx-left-s">waiting to move</p></div>
@@ -2678,7 +2679,7 @@ D:{p:200000,4:[81200,162900,202800,242300,281400,320300,358700,412200,426300,440
 const $=i=>document.getElementById(i),f=n=>'S$'+Math.round(n).toLocaleString('en-SG'),fk=n=>n>=1e6?'S$'+(n/1e6).toFixed(2)+'m':'S$'+Math.round(n/1000)+'k';
 const EX=[.6,.6,.5,.4,.3,.2,.1];
 const wb=P=>P>=138000?[.02,.03]:P>=84000?[.02,0]:[0,0],pr=P=>P>=150000?.04:0;
-let P=50000,R='u',GR=1,DV=6,N=10,timer=0,cur=0,ROWS=[];
+let PL='2',P=50000,R='u',GR=1,DV=6,N=10,timer=0,cur=0,ROWS=[];
 const refK=P=>P>=175000?'D':P>=138000?'C':'A';
 function fBI(k,rate){const p=PI[k],w=wb(p.p),sv=p[rate],G=[];let prev=0;for(let t=1;t<=20;t++){const av=sv[t-1]/(1-(EX[t-1]||0));const inf=t===1?p.p+w[0]*p.p:t===2?p.p+w[1]*p.p:0;G[t]=av/(prev+inf);prev=av}const g25=Math.pow(p.far[rate][0]/sv[19],.2),g30=Math.pow(p.far[rate][1]/p.far[rate][0],.2);for(let t=21;t<=25;t++)G[t]=g25;for(let t=26;t<=30;t++)G[t]=g30;return G}
 function fac(){const k=refK(P);if(R!=='u')return fBI(k,R);const rr=(GR+DV)/100,a=fBI(k,'4'),b=fBI(k,'8'),w=(rr*100-4)/4,G=[];for(let t=1;t<=30;t++)G[t]=(1+rr)*(a[t]/1.04+(b[t]/1.08-a[t]/1.04)*w);return G}
@@ -2686,8 +2687,8 @@ function sim(){const G=fac(),w=wb(P),rows=[];let av=0;for(let t=1;t<=30;t++){con
 const pv=t=>ROWS[t-1].v,cash=t=>ROWS[t-1].c;
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(q=>q.classList.toggle('on',q===b));cb(b.dataset.v);reset()})}
 $('bx-size').oninput=e=>{P=+e.target.value;$('bx-size-l').textContent=f(P)+' a year';reset()};
-seg('bx-rate',v=>{R=v;$('bx-usual').style.display=v==='u'?'':'none'});seg('bx-g',v=>GR=+v);seg('bx-d',v=>DV=+v);seg('bx-yrs',v=>N=+v);
-window.bxHL=function(a2,b5){const rows=document.querySelectorAll('#t-d-bi .ang tr');const R2=[[48000,84000],[84000,138000],[138000,150000],[150000,1e9]],R5=[[18000,24000],[24000,42000],[42000,48000],[48000,60000],[60000,1e9]];rows.forEach(r=>r.classList.remove('hl'));R2.forEach((x,i)=>{if(a2>=x[0]&&a2<x[1])rows[1+i].classList.add('hl')});if(b5!=null)R5.forEach((x,i)=>{if(b5>=x[0]&&b5<x[1])rows[5+i].classList.add('hl')})};
+seg('bx-pl',v=>{PL=v;const sl=$('bx-size');sl.min=v==='5'?18000:48000;if(P<+sl.min){P=+sl.min;sl.value=P;$('bx-size-l').textContent=f(P)+' a year'}['bx-flow','bx-bars','bx-yl','bx-play'].forEach(i=>$(i).style.display=v==='5'?'none':'');$('bx-5msg').hidden=v!=='5'});seg('bx-rate',v=>{R=v;$('bx-usual').style.display=v==='u'?'':'none'});seg('bx-g',v=>GR=+v);seg('bx-d',v=>DV=+v);seg('bx-yrs',v=>N=+v);
+window.bxHL=function(a2,b5){a2=a2==null?-1:a2;const rows=document.querySelectorAll('#t-d-bi .ang tr');const R2=[[48000,84000],[84000,138000],[138000,150000],[150000,1e9]],R5=[[18000,24000],[24000,42000],[42000,48000],[48000,60000],[60000,1e9]];rows.forEach(r=>r.classList.remove('hl'));R2.forEach((x,i)=>{if(a2>=x[0]&&a2<x[1])rows[1+i].classList.add('hl')});if(b5!=null)R5.forEach((x,i)=>{if(b5>=x[0]&&b5<x[1])rows[5+i].classList.add('hl')})};
 function bars(){const B=$('bx-bars');B.querySelectorAll('i').forEach(x=>x.remove());ROWS=sim();const mx=pv(N)*1.05;for(let t=1;t<=N;t++){const i=document.createElement('i');if(t<=2)i.className='pay';i.title='Year '+t+': policy value about '+fk(pv(t))+', cash-out '+fk(cash(t));B.appendChild(i)}$('bx-paidline').style.bottom=(2*P/mx*100)+'%';let yl='';for(let t=1;t<=N;t++)yl+='<span style="flex:1;min-width:0">'+(N>20?(t%5==0||t==1?'Y'+t:''):N>10?(t%2?'Y'+t:''):'Year '+t)+'</span>';$('bx-yl').innerHTML=yl;$('bx-axr').textContent='Year '+N;return mx}
 let MX=0;
 function show(t){const paid=Math.min(t,2)*P;$('bx-yr').textContent=t;$('bx-left').textContent=fk(2*P-paid);$('bx-left-s').textContent=t>=2?'all moved, nothing more to pay':'still to move';
@@ -2696,7 +2697,7 @@ $('bx-fill').style.height=Math.min(100,v/MX*100)+'%';
 const bs=$('bx-bars').querySelectorAll('i');bs.forEach((b,i)=>{b.style.height=(i<t?pv(i+1)/MX*100:0)+'%';b.classList.toggle('now',i===t-1)});
 const W=wb(P);$('bx-st').innerHTML=t===0?'Press play':t<=2?('You pay <b>'+fk(P)+'</b>'+(W[t-1]?' + <b>'+fk(W[t-1]*P)+'</b> welcome bonus':'')+(t===1&&pr(P)?' + <b>'+fk(pr(P)*P)+'</b> promo':'')):(v>2*P?'Paying S$0. Grown to <b>'+(v/(2*P)).toFixed(2)+'×</b> what you put in':'Paying S$0. Still growing');}
 function coins(n,g){if(document.documentElement.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const m=$('bx-mid'),w=m.offsetWidth*1.16;for(let k=0;k<n;k++)setTimeout(()=>{const c=document.createElement('span');c.className='bx-coin'+(g?' g':'');c.textContent='$';c.style.setProperty('--w',w+'px');m.appendChild(c);setTimeout(()=>c.remove(),1200)},k*120)}
-function bon(){const w=wb(P),q=pr(P),tw=(w[0]+w[1])*P;bxHL(P);$('bx-bon').innerHTML=(tw||q)?('🧧 Welcome bonus <b>'+Math.round((w[0]+w[1])*100)+'%</b> ('+f(tw)+')'+(q?' + launch promo <b>+'+q*100+'%</b> ('+f(q*P)+')':'')+' = <b>'+f(tw+q*P)+'</b> in bonus units'):'🧧 No welcome bonus at this size (2-pay starts at S$84,000 a year). Slide up to see the bonuses.'}
+function bon(){if(PL==='5'){const w5=P>=42000?.12:P>=24000?.03:0,q5=P>=60000?.10:P>=48000?.05:0;bxHL(null,P);$('bx-bon').innerHTML=(w5||q5)?('🧧 5-pay welcome bonus <b>'+w5*100+'%</b> ('+f(w5*P)+')'+(q5?' + launch promo <b>+'+q5*100+'%</b> ('+f(q5*P)+')':'')+' = <b>'+f((w5+q5)*P)+'</b> in bonus units'):'🧧 No welcome bonus at this size (5-pay starts at S$24,000 a year). Slide up to see the bonuses.';return}const w=wb(P),q=pr(P),tw=(w[0]+w[1])*P;bxHL(P);$('bx-bon').innerHTML=(tw||q)?('🧧 Welcome bonus <b>'+Math.round((w[0]+w[1])*100)+'%</b> ('+f(tw)+')'+(q?' + launch promo <b>+'+q*100+'%</b> ('+f(q*P)+')':'')+' = <b>'+f(tw+q*P)+'</b> in bonus units'):'🧧 No welcome bonus at this size (2-pay starts at S$84,000 a year). Slide up to see the bonuses.'}
 function reset(){clearInterval(timer);timer=0;$('bx-play').textContent='▶ Play again';MX=bars();bon();cur=N;show(N)}
 function step(){cur++;if(cur>N){clearInterval(timer);timer=0;$('bx-play').textContent='▶ Play again';return}coins(cur<=2?7:2,cur>2);show(cur)}
 $('bx-play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('bx-play').textContent='▶ Play';return}if(cur>=N){cur=0;show(0)}$('bx-play').textContent='❚❚ Pause';step();timer=setInterval(step,N>10?650:1000)};
@@ -4172,11 +4173,15 @@ function dvMix(){
 }
 const DV_HIST=[["Mar 24",.0316,1.046,7.25,1],["Jun 24",.0193,1.066,7.24],["Sep 24",.0180,1.024,7.03],["Dec 24",.0190,1.082,7.02],["Mar 25",.0178,1.018,6.99],["Jun 25",.01755,.998,7.03],["Sep 25",.0184,1.046,7.04],["Dec 25",.01875,1.056,7.10],["Mar 26",.0181,1.030,7.03],["Jun 26",.0190,1.092,7.0],["Sep 26",.0190,1.053,7.2]];
 function dvRecord(){
-  const svg=$("#dv-hist"),W=900,H=300,L=60,R=20,TP=26,B=40,n=DV_HIST.length,mx=.035,X=i=>L+(i+.5)*(W-L-R)/n,Y=v=>H-B-v/mx*(H-TP-B),bw=(W-L-R)/n*.6;
+  const svg=$("#dv-hist"),W=900,H=300,L=60,R=44,TP=26,B=40,n=DV_HIST.length,mx=.035,X=i=>L+(i+.5)*(W-L-R)/n,Y=v=>H-B-v/mx*(H-TP-B),bw=(W-L-R)/n*.6;
   let s="";[0,.01,.02,.03].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12">S$${v.toFixed(2)}</text>`);
-  DV_HIST.forEach(([q,d,nav,y,f],i)=>{s+=`<rect x="${X(i)-bw/2}" y="${Y(d)}" width="${bw}" height="${H-B-Y(d)}" rx="4" fill="${f===2?css('--muted'):css('--accent')}" opacity="${f===2?.5:.9}"><title>${q}: S$${d.toFixed(4)} a unit${y?", "+y+"% a year":""}</title></rect><text x="${X(i)}" y="${Y(d)-6}" text-anchor="middle" font-size="11">${y?y+"%":""}</text><text x="${X(i)}" y="${H-B+18}" text-anchor="middle" font-size="11">${q}</text>`});
+  DV_HIST.forEach(([q,d,nav,y,f],i)=>{s+=`<rect x="${X(i)-bw/2}" y="${Y(d)}" width="${bw}" height="${H-B-Y(d)}" rx="4" fill="${f===2?css('--muted'):css('--accent')}" opacity="${f===2?.5:.9}"><title>${q}: S$${d.toFixed(4)} a unit${y?", "+y+"% a year":""}</title></rect><text x="${X(i)}" y="${H-B+18}" text-anchor="middle" font-size="11">${q}</text>`});
+  {const Yy=v=>Y(.022)-(v-6.5)/1.0*(Y(.022)-Y(.034)),pts=DV_HIST.map((x,i)=>[X(i),Yy(x[3]),x[3]]);
+  [6.5,7,7.5].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="#b8962e" stroke-dasharray="2 4" opacity=".5"/><text x="${W-R+4}" y="${Yy(v)+4}" font-size="11" fill="#b8962e">${v}%</text>`);
+  s+=`<polyline points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#b8962e" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#b8962e" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#8a6d16">${p[2]}%</text>`);}
   svg.innerHTML=s;
-  $("#dv-hist-n").textContent="Labels show each payout's yearly yield. Mar 2024 was larger because it covered the first period after the October 2023 launch. Source: AIA Global Adventurous Income Fund dividend distribution sheet, updated 18 Sep 2026. Dividends are not guaranteed.";
+  $("#dv-hist-n").textContent="Bars: dividend paid per unit (left scale). Gold line: yearly dividend yield (right scale). Mar 2024 was larger because it covered the first period after the October 2023 launch. Source: AIA Global Adventurous Income Fund dividend distribution sheet, updated 18 Sep 2026. Dividends are not guaranteed.";
   const nv=$("#dv-nav"),H2=280,pts=DV_HIST.filter(x=>x[2]);let cum=0;const cumAt=DV_HIST.map(x=>cum+=x[1]);
   const X2=i=>L+(i+.5)*(W-L-R)/n,Y2=v=>H2-B-v/1.4*(H2-TP-B);
   let t="";[0,.5,1,1.4].forEach(v=>t+=`<line x1="${L}" x2="${W-R}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="${css('--line')}"/><text x="${L-8}" y="${Y2(v)+4}" text-anchor="end" font-size="12">S$${v.toFixed(2)}</text>`);
