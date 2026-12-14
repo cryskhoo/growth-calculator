@@ -50,6 +50,7 @@ nav.tabs .in{max-width:1120px;margin:0 auto;display:flex;gap:2px;overflow-x:auto
 nav.tabs button{font-family:var(--f-body);font-weight:700;font-size:.9rem;background:none;border:0;color:var(--muted);padding:13px 11px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
 nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 nav.tabs button.promo{color:var(--gold)}
+nav.tabs .in.sub{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);gap:6px;padding-block:6px}nav.tabs .in.sub[hidden]{display:none}nav.tabs .in.sub button{font-size:.82rem;padding:6px 12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px}nav.tabs .in.sub button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 section.panel{padding-block:26px 8px}
 h2{font-family:var(--f-title);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
@@ -339,6 +340,7 @@ nav.tabs{background:var(--nav-bg);border-bottom-color:var(--hdr-line)}
 nav.tabs button{color:var(--nav-fg)}
 nav.tabs button[aria-selected="true"]{color:var(--nav-on);border-bottom-color:var(--nav-on)}
 nav.tabs button.promo{color:var(--gold)}
+nav.tabs .in.sub{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);gap:6px;padding-block:6px}nav.tabs .in.sub[hidden]{display:none}nav.tabs .in.sub button{font-size:.82rem;padding:6px 12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px}nav.tabs .in.sub button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 :root:is([data-skin="wild"],[data-skin="blush"],[data-skin="f1"],[data-skin="surf"],[data-skin="crypto"],[data-skin="girlypop"],[data-skin="cny"],[data-skin="natday"],[data-skin="xmas"]) nav.tabs button.promo{color:#ffd66b}
 h2,section.panel>.lede,section.panel>.eyebrow,section.panel>h3,section.panel>.note,section.panel>.row label,footer,footer .note{color:var(--page-text)}
 section.panel>.lede,section.panel>.note,section.panel>.row label,footer{color:var(--page-text-2)}
@@ -1025,21 +1027,23 @@ body.persona-vl img[alt="ck logo"]{visibility:hidden}
     <button role="tab" data-t="wait">Cost of waiting</button>
     <button role="tab" data-t="why">Why invest with me</button>
     <button role="tab" data-t="method">How I invest</button>
-    <button role="tab" data-t="switch">Free switches</button>
-    <button role="tab" data-t="funds">Funds &amp; mix</button>
-    <button role="tab" data-t="rank">Fund rankings</button>
-    <button role="tab" data-t="risk">Risk &amp; return</button>
-    
-    <button role="tab" data-t="record">My track record</button>
-    <button role="tab" data-t="market">Market updates</button><button role="tab" data-t="fund">Fund tracker</button>
-    <button role="tab" data-t="bonus">Your bonus</button>
     <button role="tab" data-t="pkg">Packages</button>
+    <button role="tab" data-t="market">Market updates</button>
+    <button role="tab" data-t="switch">Free switches</button>
+    <button role="tab" data-t="funds" id="nav-fg">Funds &#9662;</button>
+    <button role="tab" data-t="record">My track record</button>
+    <button role="tab" data-t="bonus">Your bonus</button>
     <button role="tab" data-t="life">What it buys</button>
     <button role="tab" data-t="bank">Bank vs invest</button>
     <button role="tab" data-t="edu">Education payout</button>
     <button role="tab" data-t="med">Medical fund</button>
     <button role="tab" data-t="draw">Retirement payout</button>
     <button role="tab" data-t="how">How it works</button>
+  </div><div class="in sub" id="sub-funds" role="tablist" aria-label="Funds" hidden>
+    <button role="tab" data-t="funds">Funds &amp; mix</button>
+    <button role="tab" data-t="rank">Fund rankings</button>
+    <button role="tab" data-t="risk">Risk &amp; return</button>
+    <button role="tab" data-t="fund">Fund tracker</button>
   </div></nav>
 </div>
 
@@ -1240,8 +1244,19 @@ section.panel table th,section.panel table td{background:var(--surface);color:va
   </div>
   <div class="card" style="margin-top:16px">
     <div class="row" style="align-items:end;margin-bottom:10px"><h3 style="margin:0">Bonus by year</h3><div style="flex:0 1 220px"><label for="b-yrs">Years you keep paying</label><input id="b-yrs" type="number" min="1" max="30" value="10"></div></div>
-    <div class="tbl"><svg id="b-chart" class="chart" viewBox="0 0 900 290" role="img" aria-label="Bonus by policy year" style="min-width:640px"></svg></div>
-    <div class="legend"><span><i style="background:var(--c1)"></i>Welcome bonus</span><span><i style="background:var(--c2)"></i>Special bonus</span><span>▲ % of that year's premium</span></div>
+    <style>
+.apd-stage{background:#fbf7ee;color:#29251e;border-radius:18px;padding:14px;border:1px solid #eadfc6}
+.apd-scroll{overflow-x:auto}.apd{display:block;width:100%;min-width:660px;height:auto}.apd text{font-family:var(--f-num)}
+.apd-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;font-weight:700;margin-top:8px;color:#29251e}
+.apd-lg i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.apd-net{margin-top:14px;background:#fbf7ee;color:#29251e;border-radius:18px;padding:14px;border:1px solid #eadfc6}
+.apd-net h4{margin:0 0 4px;font:800 1.05rem var(--f-title);color:#29251e}.apd-net p{margin:0 0 10px;font-size:.88rem;color:#4f4639}
+.apd-nt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:stretch}
+.apd-nt div{background:#fff;border-radius:14px;padding:10px 12px;border-bottom:5px solid #2f7a3d}
+.apd-nt div.was{border-bottom-color:#8d8779}.apd-nt b{display:block;font:800 1.5rem/1.1 var(--f-num);color:#2f7a3d}.apd-nt div.was b{color:#6b6252;text-decoration:line-through;text-decoration-thickness:2px}
+.apd-nt small{font-size:.76rem;font-weight:700;color:#4f4639}.apd-nt div.sel{outline:3px solid #b8962e}
+.apd-sw{display:none;font-size:.78rem;color:#6b6252;margin:0 0 6px}@media(max-width:640px){.apd-nt{grid-template-columns:1fr 1fr}.apd{min-width:900px}.apd-sw{display:block}}
+</style><div class="apd-stage"><p class="apd-sw">Swipe sideways to see every year &#8594;</p><div class="apd-scroll"><svg id="b-chart" class="apd" viewBox="0 0 960 400" role="img" aria-label="Bonus and platform fee by policy year"></svg></div><div class="apd-lg"><span><i style="background:#d9a514"></i>Welcome bonus (years 1 to 3)</span><span><i style="background:#2f7a3d"></i>Special bonus: 5% from the 10th premium, 8% from the 21st</span><span><i style="background:#8b0203;border-radius:50%"></i>Red year = you pay a premium</span><span><i style="background:#8d8779"></i>Platform fee (years 1 to 10 only)</span></div></div>
     <div id="b-band" style="margin-top:10px"></div></div>
   <div class="card" style="margin-top:16px"><h3>Welcome bonus rates</h3><div class="tbl" id="b-rates"></div>
   <p class="note">Rates from the AIA Pro Achiever 3.0 Product Summary (Version 2.0) p.2 to 3 and policy contract p.3 to 4. Special bonus: 5% of each regular premium from the 10th to 20th annual premium, 8% from the 21st. Bonus units are only paid when premiums are received.</p></div>
@@ -1253,7 +1268,7 @@ section.panel table th,section.panel table td{background:var(--surface);color:va
   <h2>Where your money goes</h2>
   <p class="lede">All 34 funds available on Pro Achiever 3.0. The ones I use most for my clients are at the top. Type a % for each fund and the chart shows your mix.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))">
-    <div class="card" style="grid-column:1/-1"><div class="row" style="align-items:center"><div id="f-sum" style="font-weight:700"></div><div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-pre="core">My core mix</button><button class="btn" data-pre="sat">Core-satellite</button><button class="btn" data-pre="risk">Risk taker</button><button class="btn" data-pre="pick">Today's market mix 50/25/25</button><button class="btn ghost" id="f-clear">Clear</button></div></div><p class="note" id="f-blurb" style="margin:10px 0 0"></p></div>
+    <div class="card" style="grid-column:1/-1"><div class="row" style="align-items:center"><div id="f-sum" style="font-weight:700"></div><div style="flex:1 1 auto;min-width:0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-pre="core">My core mix</button><button class="btn" data-pre="sat">Core-satellite</button><button class="btn" data-pre="risk">Risk taker</button><button class="btn" data-pre="pick">Today's market mix 50/25/25</button><button class="btn ghost" id="f-clear">Clear</button></div></div><p class="note" id="f-blurb" style="margin:10px 0 0"></p></div>
     <div class="card" style="grid-column:1/-1"><details id="why-alloc"><summary class="btn" style="display:inline-block;list-style:none;cursor:pointer">Why these mixes? Tap to read ▾</summary>
       <div id="why-body" style="margin-top:14px"></div></details></div>
     <div class="card"><div class="tbl" style="max-height:640px;overflow-y:auto"><table id="f-tbl"><thead><tr><th>Fund</th><th>1Y</th><th>3Y p.a.</th><th>5Y p.a.</th><th>%</th></tr></thead><tbody></tbody></table></div>
@@ -2310,11 +2325,11 @@ draw();})();</script>
     <div class="card"><div class="how-ic" aria-hidden="true">🔍</div><h3>14-day free look</h3><p>Change your mind within 14 days of receiving the policy.</p></div>
   </div>
   <div class="card" style="margin-top:16px" id="how-tl-card"><div class="how-ic" aria-hidden="true">🎬</div><h3>Your plan, year by year</h3>
-    <p class="note" style="margin:4px 0 10px">Press play. Each bar is one year of your plan at the amount, period and growth set in the bar above. Red is what you put in, gold is the welcome bonus, green is the special bonus, and the number on top is the projected fund value at the end of that year. The small grey bar under the line is the yearly platform fee: it stops after year 10 whichever period you pick, so the longer you stay, the lower your average fee.</p>
+    <p class="note" style="margin:4px 0 10px">Press play. Each column is one year of your plan, at the amount, period and growth set in the bar above. Bars going up are the bonus units AIA adds that year, with the amount and the % of that year's premium. Grey bars going down are the platform fee, which stops after year 10 whichever period you pick. This is the same diagram as on the Your bonus tab.</p>
     <div class="tl-per" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><b style="font-size:.85rem;align-self:center">Invest for</b><button type="button" class="btn" data-iip="10">10 years</button><button type="button" class="btn" data-iip="15">15 years</button><button type="button" class="btn" data-iip="20">20 years</button></div><div class="tl-ctl"><button type="button" class="btn" id="tl-play">▶ Play</button><label style="display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:700;text-transform:none;letter-spacing:0"><input type="checkbox" id="tl-cont"> Keep investing after the period</label><input type="range" id="tl-yr" min="0" max="20" value="0" aria-label="Year"><span id="tl-lbl" class="mono"></span></div>
-    <div class="tl-wrap"><div class="tl" id="tl"></div></div>
+    <div class="apd-stage"><p class="apd-sw">Swipe sideways to see every year &#8594;</p><div class="apd-scroll"><svg id="tl-svg" class="apd" viewBox="0 0 960 400" role="img" aria-label="Your plan year by year: bonus and platform fee"></svg></div><div class="apd-lg"><span><i style="background:#d9a514"></i>Welcome bonus (years 1 to 3)</span><span><i style="background:#2f7a3d"></i>Special bonus: 5% from the 10th premium, 8% from the 21st</span><span><i style="background:#8b0203;border-radius:50%"></i>Red year = you pay a premium</span><span><i style="background:#8d8779"></i>Platform fee (years 1 to 10 only)</span></div></div>
     <div class="tl-sum" id="tl-sum"></div>
-    <div class="legend" style="margin-top:10px"><span><i style="background:var(--accent)"></i>You put in</span><span><i style="background:var(--gold)"></i>Welcome bonus (years 1 to 3)</span><span><i style="background:#2f7d4a"></i>Special bonus: 5% of each premium from the 10th, 8% from the 21st</span><span><i style="background:#9a9a9a"></i>Platform fee 3.9% (years 1 to 10 only)</span></div>
+    <div class="apd-net" id="tl-net"></div>
     <p class="note" style="margin-top:8px">Welcome bonus, special bonus and the platform fee follow the Product Summary bands; values use the same model as the rest of this page and are projections at the chosen growth rate, not guaranteed. Fees shown are the platform fee only; fund charges are inside each fund's price.</p></div>
   <div class="card" style="margin-top:16px"><div class="how-ic" aria-hidden="true">💡</div><h3>Good to know before you start</h3>
     <ul><li>Platform fee of 3.9% a year until your 11th annual premium, then zero. Spread over a longer stay, the average yearly fee keeps falling (see the green figure above).</li><li>Withdrawals from the 3rd annual premium; minimum S$1,000, keep S$10,000 in.</li><li>Leaving early costs: surrender charges apply during the investment period.</li><li>This is an investment plan. Value depends on fund performance and can go down.</li></ul></div>
@@ -3900,6 +3915,7 @@ const LOW=`<div class="flag">Pro Achiever 3.0 needs at least S$2,400 a year. Cha
 const tabsA=[...document.querySelectorAll("nav.tabs.apa-only button")],tabsD=[...document.querySelectorAll("nav.tabs.div-only button")],tabs=[...tabsA,...tabsD];
 function show(t){if(window.__MODE==="101"){document.querySelectorAll("section.panel").forEach(s=>s.hidden=s.id!=="t-101");if(window.oneInit)oneInit();return}const set=window.__MODE==="div"?tabsD:tabsA;if(!$("#t-"+t)||!set.some(b=>b.dataset.t===t))t=set[0].dataset.t;set.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("section.panel").forEach(s=>s.hidden=s.id!=="t-"+t);save(set===tabsD?"ck-tab-d":"ck-tab2",t);if(t==="d-bi"&&typeof dvBiLoad==="function")dvBiLoad();if(t==="pkg"&&typeof pkGo==="function")setTimeout(()=>{pkGo(pkSel,false)},30)}
 tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);window.scrollTo({top:0})});
+{const _sh=show,FG=["funds","rank","risk","fund"];show=function(t){_sh(t);const sub=document.getElementById("sub-funds"),cur=(tabsA.find(b=>b.getAttribute("aria-selected")==="true")||{dataset:{}}).dataset.t,inG=window.__MODE!=="div"&&window.__MODE!=="101"&&FG.includes(cur);if(sub)sub.hidden=!inG;const m=document.getElementById("nav-fg");if(m&&inG)m.setAttribute("aria-selected","true")}}
 show(location.hash.slice(1)||load("ck-tab2","promo"));
 
 // skin
@@ -3916,6 +3932,24 @@ $("#g-prem").oninput=()=>{save("ck-prem",P());renderAll()};
 $("#g-g").value=load("ck-g","8");$("#g-g").onchange=()=>{save("ck-g",$("#g-g").value);renderAll()};
 $("#g-iip").onchange=()=>{save("ck-iip",$("#g-iip").value);$("#b-yrs").value=I();drawOpts();lifeOpts();renderAll()};
 
+// shared year-by-year diagram: used by Your bonus and How it works so both look the same
+function apaDiagram(svg,rows,n){if(!svg)return;const N=rows.length;if(!N){svg.innerHTML="";return}
+  const W=960,L=14,R=14,BL=232,T=64,FT=268,FH=58,bw=(W-L-R)/N,ww=Math.min(48,bw*.72),fs=N>24?8.5:N>20?9.5:11.5;
+  const mx=Math.max(1,...rows.map(x=>x.wb+x.sb)),fmx=Math.max(1,...rows.map(x=>x.fee)),k=v=>N>12&&v>=1000?"$"+(v/1000).toFixed(v>=10000?0:1)+"k":"$"+Math.round(v).toLocaleString();
+  let s=`<text x="${L}" y="20" font-size="13" font-weight="800" fill="#29251e" letter-spacing=".06em">BONUS AIA ADDS EACH YEAR</text><text x="${L}" y="38" font-size="12" fill="#6b6252">amount, and % of that year's premium</text><line x1="${L}" x2="${W-R}" y1="${BL}" y2="${BL}" stroke="#d9cfb8" stroke-dasharray="3 4"/>`;
+  const f0=rows.findIndex(x=>!x.fee&&x.y>1);
+  if(f0>=0){const x0=L+f0*bw+2,w0=W-R-x0;s+=`<rect x="${x0}" y="${FT}" width="${w0}" height="${FH}" rx="10" fill="#2f7a3d" fill-opacity=".1" stroke="#2f7a3d" stroke-dasharray="5 4"/><text x="${x0+w0/2}" y="${FT+FH/2+5}" text-anchor="middle" font-size="${w0>260?15:11}" font-weight="800" fill="#2f7a3d">${w0>260?"✓ No platform fee from year "+rows[f0].y:"✓ No fee"}</text>`}
+  rows.forEach((x,i)=>{const cx=L+i*bw+bw/2,hw=(BL-T)*x.wb/mx,hs=(BL-T)*x.sb/mx,top=BL-hw-hs,amt=x.wb+x.sb,pct=Math.round((x.wr+x.sr)*100),op=x.y<=n?1:.2;
+    s+=`<g opacity="${op}">`;
+    if(hw>0)s+=`<rect x="${cx-ww/2}" y="${BL-hw}" width="${ww}" height="${hw}" fill="#d9a514" rx="4"/>`;
+    if(hs>0)s+=`<rect x="${cx-ww/2}" y="${top}" width="${ww}" height="${hs}" fill="#2f7a3d" rx="4"/>`;
+    if(amt>0)s+=`<text x="${cx}" y="${top-6}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#29251e">${k(amt)}</text><text x="${cx}" y="${top-8-fs}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${x.wb?'#8a6d1a':'#2f7a3d'}">+${pct}%</text>`;
+    s+=`<rect x="${cx-ww/2}" y="${BL+5}" width="${ww}" height="22" rx="11" fill="${x.rp?'#8b0203':'none'}" stroke="${x.rp?'#8b0203':'#b9ad92'}"/><text x="${cx}" y="${BL+20.5}" text-anchor="middle" font-size="${Math.min(12,fs+1)}" font-weight="800" style="fill:${x.rp?'#fff':'#6b6252'}">${N>20?x.y:'Y'+x.y}</text>`;
+    if(x.fee>0){const fh=Math.max(4,FH*.62*x.fee/fmx);s+=`<rect x="${cx-ww/2}" y="${FT}" width="${ww}" height="${fh}" fill="#8d8779" rx="4"/><text x="${cx}" y="${FT+fh+fs+2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#6b6252">−${k(x.fee)}</text>`}
+    s+=`</g>`});
+  s+=`<text x="${L}" y="${FT+FH+26}" font-size="13" font-weight="800" fill="#29251e" letter-spacing=".06em">PLATFORM FEE EACH YEAR</text><text x="${L}" y="${FT+FH+44}" font-size="12" fill="#6b6252">3.9% a year of your fund value for the first 10 years, then nothing</text>`;
+  svg.innerHTML=s}
+
 // BONUS
 function bonus(){
   const p=P(),iip=I(),yrs=Math.min(30,+$("#b-yrs").value||iip),r=project(p,iip,yrs,Math.max(yrs,10));
@@ -3926,13 +3960,7 @@ function bonus(){
   $("#b-wb").textContent=money(wb);$("#b-sb").textContent=money(sb);$("#b-tot").textContent=money(wb+sb);
   $("#b-pct").textContent=Math.round((rows[0].wr+rows[1].wr+rows[2].wr)*100)+"%";
   $("#b-band").innerHTML=`<span class="pill">Paying ${money(p)} a year for ${yrs} years, ${iip}-year term</span>`;
-  const svg=$("#b-chart"),W=900,H=290,L=58,B=26,T=46,n=rows.length,max=Math.max(1,...rows.map(x=>x.wb+x.sb)),bw=(W-L-8)/n;
-  let s="";for(let i=0;i<=4;i++){const v=max*i/4,y=H-B-(H-B-T)*i/4;s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${K(v)}</text>`}
-  rows.forEach((x,i)=>{const cx=L+i*bw+bw/2,ww=bw*.68,hw=(H-B-T)*x.wb/max,hs=(H-B-T)*x.sb/max,top=H-B-hw-hs,amt=x.wb+x.sb,pct=Math.round((x.wr+x.sr)*100);
-    s+=`<rect x="${cx-ww/2}" y="${H-B-hw}" width="${ww}" height="${hw}" fill="${css('--c1')}" rx="2"/><rect x="${cx-ww/2}" y="${H-B-hw-hs}" width="${ww}" height="${hs}" fill="${css('--c2')}" rx="2"/>`;
-    if(amt>0){const fs=n>20?9:11;s+=`<text class="val" x="${cx}" y="${top-6}" text-anchor="middle" font-size="${fs}">${K(amt).replace("S$","$")}</text><text x="${cx}" y="${top-8-fs-2}" text-anchor="middle" font-size="${fs}" style="fill:${css('--accent')};font-weight:700">▲${pct}%</text>`}
-    s+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11">${x.y}</text>`});
-  svg.innerHTML=s;
+  apaDiagram($("#b-chart"),rows,rows.length);
   const bi=APA.bands.reduce((a,b,i)=>p>=b?i:a,-1);
   let h=`<table><thead><tr><th>Yearly premium</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Total</th></tr></thead><tbody>`;
   APA.bands.forEach((min,i)=>{const nx=APA.bands[i+1];const lab=nx?`${money(min)} to ${money(nx-1)}`:`${money(min)} and above`;const v=APA.wb[iip].map(y=>y[i]);
@@ -4768,15 +4796,16 @@ window.oneAdvDraw=function(){heat();draw()};})();
 <script>
 (function(){
 const el=id=>document.getElementById(id);let tlRows=[],tlCur=0,tlTimer=null;
-function tlBuild(){const prem=P(),iip=I(),g=(+el("g-g").value/100)||0.08;const cont=el("tl-cont")&&el("tl-cont").checked;const yrs=Math.max(cont?25:20,iip+5);const r=prem>=2400?project(prem,iip,cont?yrs:iip,yrs,g):null;tlRows=r||[];const box=el("tl");if(!box)return;const sl=el("tl-yr");sl.max=tlRows.length;
- if(!tlRows.length){box.innerHTML='<div class="note">Enter at least S$2,400 a year in the bar above.</div>';el("tl-sum").innerHTML='';return}
- const mx=Math.max(...tlRows.map(x=>x.rp+x.wb+x.sb))||1;const feeMx=Math.max(...tlRows.map(x=>x.fee))||1;
- box.innerHTML=tlRows.map(x=>`<div class="yr" data-y="${x.y}">${x.y===1?'<span class="tl-flag">Start</span>':x.y===4?'<span class="tl-flag">Bonus done</span>':x.y===11?'<span class="tl-flag">0% fee</span>':(x.y===iip+1&&!cont)?'<span class="tl-flag">Paid up</span>':(x.y===21&&cont)?'<span class="tl-flag">8% bonus</span>':''}<div class="val">${K(x.v)}</div><div class="stk"><i class="rp" style="height:${x.rp/mx*180}px"></i><i class="wb" style="height:${x.wb/mx*180}px"></i><i class="sb" style="height:${x.sb/mx*180}px"></i></div><div class="fee"><i style="height:${x.fee?2+x.fee/feeMx*8:0}px"></i></div><div class="y">Y${x.y}</div></div>`).join('');
- tlShow(Math.min(tlCur||tlRows.length,tlRows.length))}
-function tlShow(n){tlCur=n;const sl=el("tl-yr");if(sl)sl.value=n;document.querySelectorAll("#tl .yr").forEach(d=>{const y=+d.dataset.y;d.classList.toggle("on",y<=n);d.classList.toggle("cur",y===n)});
+function tlNet(prem,iip,g,cont){const box=el("tl-net");if(!box)return;const Ns=[10,15,20,25,30].filter(N=>N>=iip).slice(0,4);const sel=cont?25:iip;
+ const t=Ns.map(N=>{const r=project(prem,iip,N,N,g);if(!r)return'';const fee=r.reduce((a,q)=>a+q.fee,0),bal=r.reduce((a,q)=>a+q.v,0);return `<div class="${N===sel?'sel':''}"><b>${(fee/Math.max(1,bal)*100).toFixed(2)}%</b><small>a year, if you invest for ${N} years</small></div>`}).join('');
+ box.innerHTML=`<h4>The longer you stay, the smaller the fee really is</h4><p>The platform fee is 3.9% a year, but only for the first 10 years. Spread over your whole stay, the average yearly fee works out to:</p><div class="apd-nt"><div class="was"><b>3.9%</b><small>a year, years 1 to 10</small></div>${t}</div><p style="margin:10px 0 0;font-size:.78rem">Average = all platform fees paid, divided by the fund value added up across every year, paying ${money(prem)} a year throughout at the growth rate in the bar above. A projection, not guaranteed. Fund charges are inside each fund's price and are not included.</p>`}
+function tlBuild(){const prem=P(),iip=I(),g=(+el("g-g").value/100)||0.08;const cont=el("tl-cont")&&el("tl-cont").checked;const yrs=Math.max(cont?25:20,iip+5);const r=prem>=2400?project(prem,iip,cont?yrs:iip,yrs,g):null;tlRows=(r||[]).map(x=>({...x,sb:x.rp?x.sb:0,sr:x.rp?x.sr:0}));const svg=el("tl-svg");if(!svg)return;const sl=el("tl-yr");sl.max=tlRows.length;
+ if(!tlRows.length){svg.innerHTML='';el("tl-sum").innerHTML='<div class="note">Enter at least S$2,400 a year in the bar above.</div>';if(el("tl-net"))el("tl-net").innerHTML='';return}
+ tlNet(prem,iip,g,cont);tlShow(Math.min(tlCur||tlRows.length,tlRows.length))}
+function tlShow(n){tlCur=n;const sl=el("tl-yr");if(sl)sl.value=n;apaDiagram(el("tl-svg"),tlRows,n);
  const x=tlRows[n-1];el("tl-lbl").textContent=n?`Year ${n}`:'';if(!x){el("tl-sum").innerHTML='';return}
  const paid=tlRows.slice(0,n).reduce((a,q)=>a+q.rp,0),wb=tlRows.slice(0,n).reduce((a,q)=>a+q.wb,0),sb=tlRows.slice(0,n).reduce((a,q)=>a+q.sb,0),fee=tlRows.slice(0,n).reduce((a,q)=>a+q.fee,0);
- el("tl-sum").innerHTML=`<div><b>${money(paid)}</b><small>you have put in by year ${n}</small></div><div><b style="color:var(--gold)">${money(wb+sb)}</b><small>bonus units added so far</small></div><div><b style="color:#9a9a9a">${money(fee)}</b><small>platform fees so far${x.fee?'':' (none this year)'}</small></div><div><b style="color:#2f7d4a">${(fee/Math.max(1,tlRows.slice(0,n).reduce((a,q)=>a+q.v,0))*100).toFixed(2)}%</b><small>average platform fee a year, over ${n} years${n>10?' (no fee since year 10)':''}</small></div><div><b style="color:var(--accent)">${money(x.v)}</b><small>projected fund value, end of year ${n}</small></div>`}
+ el("tl-sum").innerHTML=`<div><b>${money(paid)}</b><small>you have put in by year ${n}</small></div><div><b style="color:#b8962e">${money(wb+sb)}</b><small>bonus units added so far (${(100*(wb+sb)/Math.max(1,paid)).toFixed(1)}% of what you put in)</small></div><div><b style="color:#8d8779">${money(fee)}</b><small>platform fees so far${x.fee?'':' (none this year)'}</small></div><div><b style="color:#2f7d4a">${(fee/Math.max(1,tlRows.slice(0,n).reduce((a,q)=>a+q.v,0))*100).toFixed(2)}%</b><small>average platform fee a year, over ${n} years${n>10?' (no fee since year 10)':''}</small></div><div><b style="color:var(--accent)">${money(x.v)}</b><small>projected fund value, end of year ${n}</small></div>`}
 function tlPlay(){if(tlTimer){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Play';return}let n=tlCur>=tlRows.length?0:tlCur;el("tl-play").textContent='⏸ Pause';tlTimer=setInterval(()=>{n++;tlShow(n);if(n>=tlRows.length){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Replay'}},550)}
 el("tl-play").addEventListener("click",tlPlay);el("tl-yr").addEventListener("input",e=>{if(tlTimer){clearInterval(tlTimer);tlTimer=null;el("tl-play").textContent='▶ Play'}tlShow(+e.target.value)});
 ["g-prem","g-iip","g-g","tl-cont"].forEach(id=>{const e=el(id);if(e){e.addEventListener("input",()=>{tlCur=0;tlBuild()});e.addEventListener("change",()=>{tlCur=0;tlBuild()})}});
