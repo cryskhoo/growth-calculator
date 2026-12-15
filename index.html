@@ -1043,7 +1043,7 @@ body.persona-vl img[alt="ck logo"]{visibility:hidden}
   </div><div class="in sub" id="sub-funds" role="tablist" aria-label="Funds" hidden>
     <button role="tab" data-t="funds">Funds &amp; mix</button>
     <button role="tab" data-t="rank">Fund rankings</button>
-    <button role="tab" data-t="fund">Fund tracker</button>
+    <button role="tab" data-t="fund">Fund tracker: AIA vs ETF</button>
   </div></nav>
 </div>
 
@@ -1891,6 +1891,31 @@ $('o-fe-n').textContent=fa<fb?'Over '+y+' years, the front-loaded plan costs les
   <div class="ft-root">
   
 
+  <section class="card tw-card" id="tw">
+    <style>
+    .tw-card .tw-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:6px}
+    .tw-card h3{margin:0;font-size:1.25rem}
+    .tw-card .tw-sub{margin:4px 0 0;font-size:.9rem;color:var(--soft)}
+    .tw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin-top:12px}
+    .tw-row{all:unset;box-sizing:border-box;display:grid;gap:7px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;color:#29251e}
+    .tw-row:hover,.tw-row:focus-visible{border-color:#8b0203;outline:none}
+    .tw-row.on{border-color:#8b0203;box-shadow:0 0 0 2px rgba(139,2,3,.15)}
+    .tw-n{font-weight:800;font-size:.98rem;line-height:1.2}
+    .tw-b{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;align-items:center;gap:8px;font-size:.86rem}
+    .tw-b span:first-child{overflow-wrap:anywhere;line-height:1.2}
+    .tw-b i{display:block;height:12px;border-radius:6px;background:var(--c);min-width:3px}
+    .tw-b b{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .tw-v{font-size:.82rem;font-weight:700;color:var(--soft)}
+    .tw-v.f{color:#8b0203}
+    .tw-na{font-size:.82rem;color:var(--soft)}
+    .tw-note{margin:10px 0 0;font-size:.8rem;color:var(--soft)}
+    </style>
+    <div class="tw-hd"><div><h3>Our funds next to their ETF twin</h3><p class="tw-sub">If you had put in S$10,000. Tap a pair to see it on the chart.</p></div>
+    <div class="seg" id="tw-per"><button data-ty="1">1 yr</button><button data-ty="3">3 yrs</button><button data-ty="5" class="on">5 yrs</button><button data-ty="10">10 yrs</button></div></div>
+    <div class="tw-list" id="tw-list"></div>
+    <p class="tw-note" id="tw-note"></p>
+  </section>
+
   <section class="card pick">
     <div><label class="lbl">Quick comparisons people ask about</label><div class="row" id="q-chips"></div></div>
     <div><label class="lbl">Pick an AIA fund</label><div class="row" id="aia-chips"></div></div>
@@ -1964,7 +1989,7 @@ $('o-fe-n').textContent=fa<fb?'Over '+y+' years, the front-loaded plan costs les
 const D=window.TRACK,$=s=>document.querySelector(s);
 (document.getElementById("upd")||{}).textContent=new Date(D.updated).toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"});
 const money=n=>"S$"+Math.round(n).toLocaleString("en-SG"),pct=n=>(n>=0?"+":"")+n.toFixed(1)+"%";
-const COL={CSPX:"var(--etf1)",IWDA:"var(--etf2)",VWRA:"var(--etf3)",EQQQ:"var(--etf4)",VOO:"#0f4c81",VT:"#3c8d2f",VWO:"#b5651d",EWJ:"#9b2d6f",XLV:"#2a9d8f",BND:"#6c757d",QQQ:"#7b2cbf"};
+const COL={CSPX:"var(--etf1)",IWDA:"var(--etf2)",VWRA:"var(--etf3)",EQQQ:"var(--etf4)",VOO:"#0f4c81",VT:"#3c8d2f",VWO:"#b5651d",EWJ:"#9b2d6f",XLV:"#2a9d8f",BND:"#6c757d",QQQ:"#7b2cbf",MCHI:"#d08a1e",BIL:"#6b6253",EWS:"#1f6f8b"};
 
 // Black Swan windows: start and bottom dates. Drop % is computed from the data on screen, never hardcoded.
 const BS=[
@@ -2001,9 +2026,10 @@ const BRK=[
 const BRK_SRC='Sources: <a href="https://growbeansprout.com/best-online-brokerage-singapore" target="_blank" rel="noopener">Beansprout, Oct 2026</a>; <a href="https://thekopinotes.com/articles/investing/singapore-brokerage-guide-2026/" target="_blank" rel="noopener">The Kopi Notes brokerage guide 2026</a>; <a href="https://www.moneysmart.sg/investments/interactive-brokers-brokerage" target="_blank" rel="noopener">MoneySmart IBKR 2026</a>; <a href="https://thekopinotes.com/articles/digital-banks/moomoo-vs-tiger-broker-singapore/" target="_blank" rel="noopener">Kopi Notes moomoo vs Tiger</a>; FX spreads: <a href="https://thekopinotes.com/articles/investing/best-brokerage-etf-singapore/" target="_blank" rel="noopener">Kopi Notes best ETF brokerage 2026</a>, <a href="https://thekopinotes.com/articles/investing/tiger-brokers-fees-singapore-guide/" target="_blank" rel="noopener">Tiger fees guide</a>. Broker fees change often; the official pricing pages were not reachable when this was built, so treat every figure as indicative.';
 
 // Which ETF matches which AIA fund (the FC's and her boss's choices)
-const MATCH={F0HKG0704C:"VT",F0HKG0704D:"VOO",F0HKG070IS:"EWJ",F0HKG070J2:"VWO",F0HKG0704N:"BND",F0HKG0704H:"XLV",F0HKG0704U:"VOO",F000013Z2Y:"VT"};
+// One ETF twin per AIA fund. Same pairs as the quick comparisons; dividend-included UCITS ETFs where one exists.
+const MATCH={F0HKG0704C:"IWDA",F0HKG0704D:"EQQQ",F0HKG070IS:"EWJ",F0HKG070J2:"VWO",F0HKG0704N:"BND",F0HKG0704H:"XLV",F0HKG0704U:"CSPX",F000013Z2Y:"VWRA",F0HKG0704F:"MCHI",F0HKG0704I:"VT",F0HKG0704T:"BIL",F0HKG0704G:"EWS"};
 // The FC's core allocation and its ETF twin (told to the agent 2026-10-08)
-const MATCH2=Object.assign({},{F0HKG0704F:"MCHI",F0HKG0704B:"VT",F0HKG0704O:"BIL",F0HKG0704G:"EWS"});Object.assign(MATCH,MATCH2);
+
 // Preset mixes, the same ones offered in Crystal's Funds & mix tab
 const byName=n=>Object.keys(D.aia).find(k=>D.aia[k].name===n);
 const PRESET_DEFS=[
@@ -2020,7 +2046,7 @@ D.etf.BND=D.etf.BND||{name:"Vanguard Total Bond Market (BND)",plain:"US bonds, l
 D.etf.QQQ=D.etf.QQQ||{name:"Invesco QQQ (Nasdaq-100)",plain:"100 biggest US tech-heavy companies, US-listed",ter:0.20,terSrc:"Invesco factsheet (verify)",series:[],priceOnly:true};
 const aiaKeys=Object.keys(D.aia),etfKeys=Object.keys(D.etf);
 let sel={aia:aiaKeys[1],etfs:new Set([MATCH[aiaKeys[1]]]),years:"ytd",bs:false,pf:false,fx:false};let zoom=null;
-try{Object.assign(sel,JSON.parse(localStorage.getItem("trk")||"{}"),{etfs:new Set(JSON.parse(localStorage.getItem("trk-etfs")||'["CSPX"]'))})}catch(e){}
+try{Object.assign(sel,JSON.parse(localStorage.getItem("trk")||"{}"))}catch(e){}if(!D.aia[sel.aia]||!D.aia[sel.aia].series.length)sel.aia=aiaKeys[1];sel.etfs=new Set([MATCH[sel.aia]||"IWDA"]);
 const saveS=()=>{try{localStorage.setItem("trk",JSON.stringify({aia:sel.aia,years:sel.years,bs:sel.bs,pf:sel.pf,fx:sel.fx}));localStorage.setItem("trk-etfs",JSON.stringify([...sel.etfs]))}catch(e){}};
 
 function chips(){
@@ -2067,12 +2093,36 @@ function windowed(L){
  const W=L.map(l=>{const s=l.s.filter(p=>p[0]>=start&&p[0]<=end);const base=s[0][1];return{...l,pts:s.map(p=>[p[0],p[1]/base*10000])}});
  return{L:W,start:W[0].pts[0][0],end:W[0].pts[W[0].pts.length-1][0]}}
 
+let twY=5;
+function twins(){
+ const box=$("#tw-list");if(!box)return;
+ const val=(s,d)=>{let lo=0,hi=s.length-1;if(s[0][0]>d)return null;while(lo<hi){const m=(lo+hi+1)>>1;if(s[m][0]<=d)lo=m;else hi=m-1}return s[lo][1]};
+ const back=(iso,y)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()-y);return d.toISOString().slice(0,10)};
+ const grace=iso=>{const d=new Date(iso);d.setDate(d.getDate()+7);return d.toISOString().slice(0,10)};
+ const rows=aiaKeys.filter(k=>D.aia[k].series.length&&MATCH[k]&&D.etf[MATCH[k]]&&D.etf[MATCH[k]].series.length).map(k=>{
+  const a=D.aia[k],ek=MATCH[k],e=D.etf[ek];const end=[a.series[a.series.length-1][0],e.series[e.series.length-1][0]].sort()[0];const st=back(end,twY);
+  if(a.series[0][0]>grace(st)||e.series[0][0]>grace(st))return{k,ek,a,e,na:true};
+  const st2=[st,a.series[0][0],e.series[0][0]].sort()[2];
+  const fa=10000*val(a.series,end)/val(a.series,st2),fe=10000*val(e.series,end)/val(e.series,st2);return{k,ek,a,e,fa,fe}});
+ const mx=Math.max(...rows.filter(r=>!r.na).flatMap(r=>[r.fa,r.fe]),10000);
+ box.innerHTML=rows.map(r=>{const on=!sel.pf&&sel.aia===r.k&&sel.etfs.size===1&&sel.etfs.has(r.ek);
+  if(r.na)return `<button type="button" class="tw-row" data-tw="${r.k}"><div class="tw-n">${r.a.short}</div><div class="tw-na">vs ${r.ek}: not ${twY} years of prices yet</div></button>`;
+  const d=r.fa-r.fe,w=v=>Math.max(2,v/mx*100).toFixed(1)+"%";
+  return `<button type="button" class="tw-row${on?" on":""}" data-tw="${r.k}" aria-label="${r.a.short} against ${r.ek}">
+   <div class="tw-n">${r.a.short}</div>
+   <div class="tw-b" style="--c:var(--aia)"><span>AIA fund</span><span><i style="width:${w(r.fa)}"></i></span><b>${money(r.fa)}</b></div>
+   <div class="tw-b" style="--c:${COL[r.ek]||"var(--etf1)"}"><span>${r.ek} <small>ETF${r.e.priceOnly?"*":""}</small></span><span><i style="width:${w(r.fe)}"></i></span><b>${money(r.fe)}</b></div>
+   <div class="tw-v${d>=0?" f":""}">${Math.abs(d)<50?"About the same":(d>0?"AIA fund ahead by ":"ETF ahead by ")+money(Math.abs(d))+(r.e.priceOnly?(d>0?", before the ETF's dividends (not counted)":", even without its dividends"):"")}</div></button>`}).join("");
+ $("#tw-note").innerHTML=`Same start day and the same S$10,000 on both sides, in Singapore dollars, each already after its own fund fee. Platform, bonus and broker costs are in the sections below. ETFs marked * are price only: their dividends are left out, so they look a little worse than they are. Past performance is not a promise.`;
+ document.querySelectorAll("#tw-per button").forEach(b=>{b.classList.toggle("on",+b.dataset.ty===twY);b.onclick=()=>{twY=+b.dataset.ty;twins()}});
+ box.querySelectorAll("[data-tw]").forEach(b=>b.onclick=()=>{sel.aia=b.dataset.tw;sel.etfs=new Set([MATCH[sel.aia]]);sel.pf=false;zoom=null;sel.years=twY;saveS();render();$("#ch").scrollIntoView({behavior:"smooth",block:"center"})});
+}
 let drag=null;
 function render(){
  chips();const {L,start,end}=windowed(lines());const svg=$("#ch");
  const a=D.aia[sel.aia];$("#aia-flag").hidden=a.series.length>0;
  $("#aia-flag").innerHTML=`<b>${a.name}</b>: daily prices are being connected from fundsingapore.com and will appear here automatically. Meanwhile, published returns: 1 yr ${a.returns["1y"]??"n/a"}% · 3 yrs ${a.returns["3y"]??"n/a"}% · 5 yrs ${a.returns["5y"]??"n/a"}% · 10 yrs ${a.returns["10y"]??"n/a"}% (total, SGD, fundsingapore.com, 2 Nov 2026). ${a.plain}.`;
- if(!L.length){svg.innerHTML="";$("#tiles").innerHTML="";$("#leg").innerHTML="";return}
+ if(!L.length){svg.innerHTML="";$("#tiles").innerHTML="";$("#leg").innerHTML="";twins();return}
  $("#tiles").innerHTML=L.map(l=>{const v=l.pts[l.pts.length-1][1],g=(v/10000-1)*100;return `<div class="tile" style="--c:${l.col}"><small>${l.name}</small><b>${money(v)}</b><span class="pc ${g>=0?"up":"dn"}">${pct(g)} ${sel.years==="ytd"&&!zoom?"this year":"since "+fmt(start)}</span><small>${sel.pf?(l.priceOnly?"price only, dividends not included":""):l.plain+(l.priceOnly?" · price only, dividends not included":"")}</small></div>`}).join("");
  const al=$("#alloc");al.hidden=!sel.pf;if(sel.pf){const PAL=["#8b0203","#c0392b","#e67e22","#b8962e","#6b6253","#9b2d6f"],PAL2=["#1f6f8b","#2e8b57","#6a4fb3","#d08a1e","#0f4c81","#3c8d2f"];const tw=pf.reduce((a,r)=>a+(+r[1]||0),0)||1;
   const pie=(items,pal)=>{let acc=0;const R=38,C=2*Math.PI*R;return `<svg viewBox="0 0 100 100" class="pie">${items.map((x,i)=>{const f=x.w/tw,s=`<circle r="${R}" cx="50" cy="50" fill="none" stroke="${pal[i%pal.length]}" stroke-width="22" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 50 50)"/>`;acc+=f;return s}).join("")}</svg>`};
@@ -2100,7 +2150,7 @@ function render(){
  const bl=$("#bs-list");bl.hidden=!sel.bs;if(sel.bs)bl.innerHTML=(evs.length?evs.map(r=>{const a=r.drops.find(d=>String(d.col).includes("aia")),e=r.drops.find(d=>!String(d.col).includes("aia"));let v="";if(a&&e&&a.dd!=null&&e.dd!=null){const diff=a.dd-e.dd;v=`<div class="verdict ${diff>=0?"":"worse"}">${diff>=0?`✓ ${a.name.split(" (")[0]} held up better: fell ${Math.abs(diff).toFixed(0)} points less than ${e.name.split(" (")[0]}`:`${a.name.split(" (")[0]} fell ${Math.abs(diff).toFixed(0)} points more than ${e.name.split(" (")[0]} here`}</div>`}
   return `<div class="ev"><div><b>${r.n}</b><div style="font-size:.85rem;color:var(--soft)">${fmt(r.a0)} to ${fmt(r.b0)}</div></div><div style="text-align:right">${r.drops.map(d=>d.dd==null?"":`<div><span style="color:${d.col};font-weight:800;font-size:.85rem">${d.name.split(" (")[0]}</span> <span class="dd">${d.dd.toFixed(0)}%</span></div>`).join("")}</div>${v}<small>${r.why} ${r.drops.filter(d=>d.rec).map(d=>`${d.name.split(" (")[0]}: back to where it was in ${d.rec}`).join(" · ")||"Not yet back to its previous level in this window."}</small><button class="chip zm" data-zm="${r.a0}|${r.b0}">🔍 Zoom into this dip</button><small class="arts">Read more: ${r.arts.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</small></div>`}).join(""):'<div class="ev"><small>No Black Swan events fall inside this period. Choose a longer period.</small></div>');
  bl.querySelectorAll("[data-zm]").forEach(b=>b.onclick=()=>{const [a0,b0]=b.dataset.zm.split("|");const s=new Date(a0);s.setMonth(s.getMonth()-2);const e=new Date(b0);e.setMonth(e.getMonth()+8);zoom=[s.toISOString().slice(0,10),e.toISOString().slice(0,10)];render();$("#ch").scrollIntoView({behavior:"smooth",block:"center"})});
- renderFx(L,start,end);renderVs();renderProj();
+ renderFx(L,start,end);renderVs();renderProj();twins();
 }
 function pfEdit(){
  const b=$("#pf-box");const aiaOpts=k=>aiaKeys.map(x=>`<option value="${x}" ${x===k?"selected":""}>${D.aia[x].short}</option>`).join("");const etfOpts=k=>etfKeys.map(x=>`<option value="${x}" ${x===k?"selected":""}>${x}</option>`).join("");
