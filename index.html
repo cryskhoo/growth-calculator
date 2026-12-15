@@ -1039,6 +1039,7 @@ body.persona-vl img[alt="ck logo"]{visibility:hidden}
     <button role="tab" data-t="med">Medical fund</button>
     <button role="tab" data-t="draw">Retirement payout</button>
     <button role="tab" data-t="how">How it works</button>
+    <button role="tab" data-t="sum" class="promo">&#11088; Summary</button>
   </div><div class="in sub" id="sub-funds" role="tablist" aria-label="Funds" hidden>
     <button role="tab" data-t="funds">Funds &amp; mix</button>
     <button role="tab" data-t="rank">Fund rankings</button>
@@ -2476,6 +2477,42 @@ $('cp-dm').addEventListener('input',()=>{const v=Math.round(+$('cp-dm').value);i
   <div class="card" style="margin-top:16px"><div class="how-ic" aria-hidden="true">💡</div><h3>Good to know before you start</h3>
     <ul><li>Platform fee of 3.9% a year until your 11th annual premium, then zero. Spread over a longer stay, the average yearly fee keeps falling (see the green figure above).</li><li>Withdrawals from the 3rd annual premium; minimum S$1,000, keep S$10,000 in.</li><li>Leaving early costs: surrender charges apply during the investment period.</li><li>This is an investment plan. Value depends on fund performance and can go down.</li></ul></div>
   <p class="note">From the AIA Pro Achiever 3.0 Product Summary (Version 2.0) and policy contract (sample, Ver. 012023).</p>
+</section>
+
+<section class="panel" id="t-sum" hidden>
+<style>
+#t-sum .sm-stage{background:linear-gradient(180deg,#fff,#f1f1f4);border-radius:22px;padding:22px 16px 18px;color:#29251e}
+#t-sum .sm-grp{text-align:center;margin:6px 0 34px}#t-sum .sm-grp small{display:block;font:800 .78rem var(--f-title);letter-spacing:.14em;color:#c8102e;text-transform:uppercase}
+#t-sum .sm-grp b{display:block;font:800 clamp(1.5rem,4.4vw,2.4rem)/1.1 var(--f-title);color:#c8102e;text-transform:uppercase;letter-spacing:.02em}
+#t-sum .sm-grp i{display:inline-block;font-style:normal;margin-top:8px;background:#c8102e;color:#fff;border-radius:8px;padding:5px 14px;font:800 .78rem var(--f-title);letter-spacing:.08em;text-transform:uppercase}
+#t-sum .sm-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:34px 12px;margin-bottom:26px}
+#t-sum .sm-p{position:relative;border-radius:0 0 22px 22px;color:#fff;display:flex;flex-direction:column;text-align:center;padding-top:44px;min-height:340px;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+#t-sum .sm-hx{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:92%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+#t-sum .sm-hx span{display:grid;place-items:center;min-height:74px;padding:8px 18px;background:#fff;color:#c8102e;font:800 .98rem/1.15 var(--f-title);text-transform:uppercase;letter-spacing:.03em;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
+#t-sum .sm-b{flex:1;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#t-sum .sm-md{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a332a,#0f0d0a);border:5px solid #d9a514;box-shadow:0 0 0 2px #8a6d1a,0 5px 12px rgba(0,0,0,.35);display:grid;place-items:center;margin:4px 0 6px}
+#t-sum .sm-md b{font:800 .86rem/1.1 var(--f-title);color:#fff;text-transform:uppercase;letter-spacing:.03em;padding:0 6px}
+#t-sum .sm-big{font:800 clamp(1.7rem,4vw,2.3rem)/1 var(--f-num);text-transform:uppercase}
+#t-sum .sm-sub{font:800 .92rem/1.2 var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+#t-sum .sm-b p{margin:6px 0 0;font-size:.9rem;line-height:1.35;color:#fff}
+#t-sum .sm-ft{margin:0 14px;padding:9px 8px 12px;background:rgba(255,255,255,.24);border-radius:16px 16px 0 0;font:800 .76rem/1.2 var(--f-title);text-transform:uppercase;letter-spacing:.06em}
+#t-sum .smk1{background:linear-gradient(180deg,#f39a2b,#e4572e)}#t-sum .smk2{background:linear-gradient(180deg,#e8493f,#c8236b)}#t-sum .smk3{background:linear-gradient(180deg,#d5257c,#5b2d8e)}#t-sum .smk4{background:linear-gradient(180deg,#b8962e,#7a5c12)}#t-sum .smk5{background:linear-gradient(180deg,#8b0203,#4a0102)}
+#t-sum .smk6{background:linear-gradient(180deg,#2f9bd6,#1d5fa8)}#t-sum .smk7{background:linear-gradient(180deg,#2bb3a3,#12756e)}#t-sum .smk8{background:linear-gradient(180deg,#3f9b57,#1f5a2b)}
+#t-sum .sm-yours{display:inline-block;margin-top:6px;background:#fff;color:#29251e;border-radius:999px;padding:4px 10px;font:800 .78rem var(--f-num)}
+#t-sum .sm-know{background:#fff;border-radius:16px;padding:14px 16px;border-left:6px solid #c8102e}#t-sum .sm-know h4{margin:0 0 6px;font:800 1rem var(--f-title);color:#29251e}#t-sum .sm-know ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;color:#29251e}
+@media(max-width:480px){#t-sum .sm-row{grid-template-columns:1fr 1fr;gap:34px 8px}#t-sum .sm-p{min-height:320px}#t-sum .sm-hx span{font-size:.8rem;min-height:66px;padding:6px 14px}#t-sum .sm-b p{font-size:.82rem}}
+</style>
+  <div class="eyebrow">The summary</div>
+  <h2>AIA Pro Achiever 3.0 at a glance</h2>
+  <p class="lede">Everything we just went through, on one page.</p>
+  <div class="sm-stage">
+   <div class="sm-grp"><small>The plan</small><b>AIA Pro Achiever 3.0</b><i>Invest for 10 / 15 / 20 years, or keep going</i></div>
+   <div class="sm-row"><div class="sm-p smk1"><div class="sm-hx"><span>Welcome<br>bonus</span></div><div class="sm-b"><div class="sm-md"><b>Years<br>1 to 3</b></div><div class="sm-big">Up to 75%</div><div class="sm-sub">of one year&rsquo;s premium</div><p>Extra units from AIA on top of what you put in. Bigger amounts and longer periods earn more.<br><span class="sm-yours" id="sm-wb"></span></p></div><div class="sm-ft">5% to 75%, by amount &amp; period</div></div><div class="sm-p smk2"><div class="sm-hx"><span>Special<br>bonus</span></div><div class="sm-b"><div class="sm-md"><b>Step-up</b></div><div class="sm-big">5% &rarr; 8%</div><div class="sm-sub">every year you pay</div><p>5% of each yearly premium from year 10. Steps up to 8% from year 21.</p></div><div class="sm-ft">As long as premiums are paid</div></div><div class="sm-p smk3"><div class="sm-hx"><span>100%<br>invested</span></div><div class="sm-b"><div class="sm-md"><b>Day 1</b></div><div class="sm-big">100%</div><div class="sm-sub">of every premium</div><p>All of your premium buys units from the first day. Nothing is taken off the top.</p></div><div class="sm-ft">Plus bonus units</div></div><div class="sm-p smk4"><div class="sm-hx"><span>Fees that<br>stop</span></div><div class="sm-b"><div class="sm-md"><b>Year 11</b></div><div class="sm-big">3.9% &rarr; 0%</div><div class="sm-sub">platform fee</div><p>3.9% a year of your fund value for the first 10 years only. Then it stops, whichever period you pick.<br><span class="sm-yours">Under 1% a year averaged over 20 years</span></p></div><div class="sm-ft">Fund fees are inside fund prices</div></div><div class="sm-p smk5"><div class="sm-hx"><span>Premium<br>Pass</span></div><div class="sm-b"><div class="sm-md"><b>No charge</b></div><div class="sm-big">Up to 36</div><div class="sm-sub">months&rsquo; break</div><p>Pause your premiums with no premium holiday charge. 1 pass for every 5 years paid: 12 / 24 / 36 months.</p></div><div class="sm-ft">For 10 / 15 / 20-year periods</div></div></div>
+   <div class="sm-grp"><small>The service</small><b>Investing with Crystal</b><i>Someone watching it for you</i></div>
+   <div class="sm-row"><div class="sm-p smk6"><div class="sm-hx"><span>Free sector<br>rotation</span></div><div class="sm-b"><div class="sm-md"><b>S$0</b></div><div class="sm-big">Free</div><div class="sm-sub">fund switches</div><p>When a sector or region turns, I message you a plan and move your money. Minimum switch is just S$50.</p></div><div class="sm-ft">Nothing moves without your OK</div></div><div class="sm-p smk7"><div class="sm-hx"><span>Always<br>informed</span></div><div class="sm-b"><div class="sm-md"><b>Daily</b></div><div class="sm-big">Daily + quarterly</div><div class="sm-sub">market updates</div><p>A one-page market update every trading day, and a full investment report every quarter.</p></div><div class="sm-ft">Plain English</div></div><div class="sm-p smk8"><div class="sm-hx"><span>Protected<br>too</span></div><div class="sm-b"><div class="sm-big">Higher of</div><div class="sm-sub">premiums paid or policy value</div><p>That is the death benefit, paid to the people you name. Plus 100% extra for accidental death in the first 2 years.</p></div><div class="sm-ft">14-day free look</div></div></div>
+   <div class="sm-know"><h4>Know before you start</h4><ul><li>This is an investment plan. Its value depends on fund performance and can go down. Returns are not guaranteed.</li><li>It is built for the long run. Stopping or withdrawing during your investment period costs surrender or withdrawal charges, and in the first 2 years you would get nothing back.</li><li>Charges fall to zero once the investment period is complete.</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:10px">From the AIA Pro Achiever 3.0 Product Summary (Version 2.0), policy contract (sample, Ver. 012023) and launch deck (updated Oct 2026). The product summary and policy contract set out the full terms.</p>
 </section>
 
 <!-- ===== DIVIDEND (PWV 3.0) PANELS ===== -->
@@ -4969,6 +5006,8 @@ el("tl-play").addEventListener("click",tlPlay);el("tl-yr").addEventListener("inp
 ["g-prem","g-iip","g-g","tl-cont"].forEach(id=>{const e=el(id);if(e){e.addEventListener("input",()=>{tlCur=0;tlBuild()});e.addEventListener("change",()=>{tlCur=0;tlBuild()})}});
 document.querySelectorAll('nav.tabs button[data-t="how"]').forEach(b=>b.addEventListener("click",()=>setTimeout(tlBuild,50)));
 {const o=el("pp-open"),c=el("pp-card"),set=v=>{c.hidden=!v;o.setAttribute("aria-expanded",v);o.style.outline=v?"3px solid var(--gold)":"";el("pp-cta").innerHTML=v?"Tap to close &#8593;":"Tap to see how it works &#8595;";if(v)setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"nearest"}),30)};if(o&&c){o.onclick=()=>set(c.hidden);o.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();set(c.hidden)}};el("pp-x").onclick=()=>set(false)}}
+function smFill(){const e=el("sm-wb");if(!e)return;const p=P(),r=p>=2400?project(p,I(),I(),3,0.08):null;if(!r){e.textContent="";return}const w=r.slice(0,3).reduce((a,x)=>a+x.wb,0),pc=Math.round(r.slice(0,3).reduce((a,x)=>a+x.wr,0)*100);e.textContent="Yours: "+pc+"% = "+money(w)}
+document.querySelectorAll('nav.tabs button[data-t="sum"]').forEach(b=>b.addEventListener("click",()=>setTimeout(smFill,40)));smFill();["g-prem","g-iip"].forEach(id=>{const e=el(id);if(e){e.addEventListener("input",smFill);e.addEventListener("change",smFill)}});
 function ppHL(){document.querySelectorAll(".pp-c").forEach(c=>c.classList.toggle("on",+c.dataset.pp===I()))}ppHL();{const e=el("g-iip");if(e)e.addEventListener("change",ppHL)}
 document.querySelectorAll(".tl-per [data-iip]").forEach(b=>b.addEventListener("click",()=>{const s=el("g-iip");if(s){s.value=b.dataset.iip;s.dispatchEvent(new Event("change",{bubbles:true}))}document.querySelectorAll(".tl-per [data-iip]").forEach(q=>q.style.outline=q===b?"2px solid var(--accent)":"")}));
 window.tlBuild=tlBuild;setTimeout(tlBuild,0);
